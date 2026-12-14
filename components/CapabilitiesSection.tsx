@@ -85,7 +85,7 @@ export default function CapabilitiesSection() {
 
             {/* Vertical Tab Content Panel */}
             <div className="lg:col-span-9 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 sm:p-6 flex items-center">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={currentTab.key}
                   id={`id-panel-${currentTab.key}`}

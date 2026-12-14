@@ -159,9 +159,9 @@ export default function FaqAndFooterSection({
           </div>
 
           {/* FAQ Accordion List */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <div className="flex flex-col gap-3 sm:gap-4">
             {filteredFaqs.length === 0 ? (
-              <div className="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 text-center flex flex-col items-center gap-3">
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 text-center flex flex-col items-center gap-3">
                 <p className="font-body text-sm text-light-on-surface-variant">
                   No questions match this tab and keyword combination.
                 </p>

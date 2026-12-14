@@ -74,10 +74,7 @@ export default function SquadsProjectsSection() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3 w-full sm:w-auto self-start lg:self-auto">
-              <span className="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-xs text-light-primary tabular-nums">
-                100 APPLICANTS → TOP 3% HIRED
-              </span>
+            <div className="w-full sm:w-auto self-start lg:self-auto shrink-0">
               <a
                 href={whatsappUrl(
                   'Hi EliteInfotec, please send vetted senior engineer profiles for our stack.'

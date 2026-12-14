@@ -36,7 +36,7 @@ export default function nextConfig(phase: string): NextConfig {
       ],
     },
     async headers() {
-      return [
+      const baseHeaders = [
         {
           source: '/:path*',
           headers: [
@@ -46,7 +46,10 @@ export default function nextConfig(phase: string): NextConfig {
             },
           ],
         },
-        {
+      ];
+
+      if (phase !== PHASE_DEVELOPMENT_SERVER) {
+        baseHeaders.push({
           source: '/_next/static/:path*',
           headers: [
             {
@@ -54,18 +57,30 @@ export default function nextConfig(phase: string): NextConfig {
               value: 'public, max-age=31536000, immutable',
             },
           ],
-        },
-      ];
+        });
+      }
+
+      return baseHeaders;
     },
     output: 'standalone',
     transpilePackages: ['motion'],
-    webpack: (config, {dev}) => {
+    webpack: (config, {dev, isServer}) => {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       if (dev && process.env.DISABLE_HMR === 'true') {
         config.watchOptions = {
           ignored: /.*/,
         };
+      }
+      if (dev && !isServer && config.output) {
+        config.output.filename = (pathData: {chunk?: {name?: string}}) => {
+          const name = pathData.chunk?.name;
+          if (name === 'webpack' || name === 'main-app' || name === 'main' || name === 'react-refresh') {
+            return 'static/chunks/[name].js';
+          }
+          return 'static/chunks/[name]-[contenthash:8].js';
+        };
+        config.output.chunkFilename = 'static/chunks/[name].[contenthash:8].js';
       }
       return config;
     },

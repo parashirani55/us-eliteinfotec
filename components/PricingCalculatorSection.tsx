@@ -18,7 +18,7 @@ export default function PricingCalculatorSection() {
   const pct = Math.round((savings / usMonthly) * 100);
   const costRatio = 100 - pct;
 
-  const waEstimateMsg = `Hi EliteInfotec, I estimated a ${devs}-engineer pod at $${eliteMonthly.toLocaleString()}/mo ($${rate}/hr) and want to get started.`;
+  const waEstimateMsg = `Hi EliteInfotec, I estimated a ${devs}-engineer pod at $${eliteMonthly.toLocaleString('en-US')}/mo ($${rate}/hr) and want to get started.`;
 
   return (
     <section
@@ -135,7 +135,7 @@ export default function PricingCalculatorSection() {
               </h3>
             </div>
             <span className="px-3 py-1.5 rounded bg-light-secondary-container text-light-on-secondary-container font-mono text-xs font-semibold tabular-nums whitespace-nowrap">
-              ${annualSavings.toLocaleString()} / YR SAVED
+              ${annualSavings.toLocaleString('en-US')} / YR SAVED
             </span>
           </div>
 
@@ -235,13 +235,13 @@ export default function PricingCalculatorSection() {
               <div className="flex flex-col gap-1">
                 <span className="font-label text-xs opacity-80">ELITEINFOTEC MONTHLY</span>
                 <span className="font-headline text-2xl font-semibold tabular-nums">
-                  ${eliteMonthly.toLocaleString()}
+                  ${eliteMonthly.toLocaleString('en-US')}
                 </span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="font-label text-xs opacity-80">US EQUIVALENT ($150/HR)</span>
                 <span className="font-headline text-2xl font-semibold tabular-nums opacity-80 line-through">
-                  ${usMonthly.toLocaleString()}
+                  ${usMonthly.toLocaleString('en-US')}
                 </span>
               </div>
               <div className="flex flex-col gap-1">
@@ -249,7 +249,7 @@ export default function PricingCalculatorSection() {
                   MONTHLY CAPITAL SAVED
                 </span>
                 <span className="font-headline text-2xl font-semibold text-light-secondary-container tabular-nums">
-                  ${savings.toLocaleString()} ({pct}%)
+                  ${savings.toLocaleString('en-US')} ({pct}%)
                 </span>
               </div>
             </div>

@@ -1,18 +1,16 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import SiteHeader from './SiteHeader';
 import HeroSection from './HeroSection';
-
-const ReviewsSection = dynamic(() => import('./ReviewsSection'));
-const CapabilitiesSection = dynamic(() => import('./CapabilitiesSection'));
-const SolutionsComparisonSection = dynamic(() => import('./SolutionsComparisonSection'));
-const FollowTheSunSection = dynamic(() => import('./FollowTheSunSection'));
-const PricingCalculatorSection = dynamic(() => import('./PricingCalculatorSection'));
-const SquadsProjectsSection = dynamic(() => import('./SquadsProjectsSection'));
-const TrustAndFormSection = dynamic(() => import('./TrustAndFormSection'));
-const FaqAndFooterSection = dynamic(() => import('./FaqAndFooterSection'));
+import ReviewsSection from './ReviewsSection';
+import CapabilitiesSection from './CapabilitiesSection';
+import SolutionsComparisonSection from './SolutionsComparisonSection';
+import FollowTheSunSection from './FollowTheSunSection';
+import PricingCalculatorSection from './PricingCalculatorSection';
+import SquadsProjectsSection from './SquadsProjectsSection';
+import TrustAndFormSection from './TrustAndFormSection';
+import FaqAndFooterSection from './FaqAndFooterSection';
 
 export default function EliteLandingClient() {
   const [drawerOpen, setDrawerOpen] = useState(false);

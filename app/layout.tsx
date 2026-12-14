@@ -100,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-US"
+      suppressHydrationWarning
       className={`${outfit.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
     >
       <head>

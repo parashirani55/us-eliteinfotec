@@ -52,7 +52,7 @@ export default function SafeImage({
 
   if (stage === 'empty' || !activeSrc) {
     return (
-      <div
+      <span
         role="img"
         aria-label={alt}
         className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-light-primary-container to-light-primary text-light-on-primary p-4 text-center ${
@@ -63,7 +63,7 @@ export default function SafeImage({
         <span className="font-mono text-xs text-light-secondary-container line-clamp-2 max-w-[220px]">
           {alt}
         </span>
-      </div>
+      </span>
     );
   }
 
