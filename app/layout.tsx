@@ -44,6 +44,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: '1e0AAIF7Ox_6VSFuSChw7b2fj_fY3_FNwk0Sph9CbIE',
+  },
   keywords: [
     'hire dedicated software developers USA',
     'custom software development company US',
