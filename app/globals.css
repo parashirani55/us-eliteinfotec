@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-light-primary: #00112D;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0E264A;
+  --color-light-on-primary-container: #798EB8;
+  --color-light-secondary: #006A6A;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #7FF5F4;
+  --color-light-on-secondary-container: #007070;
+  --color-light-tertiary: #210D00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #3F1E00;
+  --color-light-on-tertiary-container: #B68359;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FAF9FC;
+  --color-light-on-background: #1B1B1E;
+  --color-light-surface: #FAF9FC;
+  --color-light-surface-dim: #DBD9DD;
+  --color-light-surface-bright: #FAF9FC;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F5F3F7;
+  --color-light-surface-container: #EFEDF1;
+  --color-light-surface-container-high: #E9E7EB;
+  --color-light-surface-container-highest: #E3E2E5;
+  --color-light-on-surface: #1B1B1E;
+  --color-light-surface-variant: #E1E2EB;
+  --color-light-on-surface-variant: #44474E;
+  --color-light-outline: #74777F;
+  --color-light-outline-variant: #C4C6CF;
+  --color-light-inverse-surface: #303033;
+  --color-light-inverse-on-surface: #F2F0F4;
+  --color-light-inverse-primary: #B2C7F4;
+
+  --font-display: var(--font-outfit), sans-serif;
+  --font-headline: var(--font-outfit), sans-serif;
+  --font-title: var(--font-jakarta), sans-serif;
+  --font-body: var(--font-jakarta), sans-serif;
+  --font-label: var(--font-jakarta), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-section-mobile: 40px;
+  --spacing-page-margin: 24px;
+  --spacing-page-margin-mobile: 16px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.svg-flow-line {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .svg-flow-line {
+    animation: none;
+  }
+}
