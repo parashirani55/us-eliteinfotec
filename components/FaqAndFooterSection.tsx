@@ -37,10 +37,7 @@ export default function FaqAndFooterSection({
 }: FaqAndFooterSectionProps) {
   const [activeTab, setActiveTab] = useState<FaqCategory>('all');
   const [selectedKeywords, setSelectedKeywords] = useState<string[]>([]);
-  const [openIds, setOpenIds] = useState<Record<string, boolean>>({
-    'faq-1': true,
-    'faq-3': true,
-  });
+  const [openId, setOpenId] = useState<string | null>('faq-1');
 
   const filteredFaqs = useMemo(() => {
     return FAQ_ITEMS.filter((item) => {
@@ -58,7 +55,7 @@ export default function FaqAndFooterSection({
   };
 
   const toggleFaq = (id: string) => {
-    setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    setOpenId((prev) => (prev === id ? null : id));
   };
 
   return (
@@ -178,7 +175,7 @@ export default function FaqAndFooterSection({
               </div>
             ) : (
               filteredFaqs.map((item) => {
-                const isOpen = !!openIds[item.id];
+                const isOpen = openId === item.id;
                 return (
                   <article
                     key={item.id}
@@ -280,8 +277,8 @@ export default function FaqAndFooterSection({
       </section>
 
       {/* Footer */}
-      <footer className="bg-light-primary text-light-on-primary border-t border-light-on-primary/15 pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
+      <footer className="bg-light-primary text-light-on-primary border-t border-light-on-primary/15">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <div className="px-2.5 py-1.5 rounded bg-light-surface-container-lowest inline-flex items-center self-start">
