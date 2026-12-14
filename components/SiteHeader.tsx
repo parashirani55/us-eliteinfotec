@@ -24,7 +24,7 @@ export default function SiteHeader() {
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center">
           <ShieldCheck className="w-4 h-4 text-light-secondary-container shrink-0" aria-hidden="true" />
           <span className="font-label text-[11px] sm:text-xs font-medium tracking-[0.3px] sm:tracking-[0.4px] leading-snug">
-            Dedicated Software Engineering Partner for USA, UK, Germany &amp; UAE | SOC2 &amp; GDPR Compliant
+            Dedicated Software Engineers for US Founders &amp; CTOs | EST &amp; PST Overlap · Mutual US NDA
           </span>
         </div>
       </div>

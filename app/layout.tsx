@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
 import './globals.css';
 
 const outfit = Outfit({
@@ -23,77 +24,66 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-function resolveSiteUrl(): string {
-  const raw = process.env.APP_URL?.trim();
-  if (raw && raw !== 'MY_APP_URL') {
-    try {
-      return new URL(raw).toString().replace(/\/$/, '');
-    } catch {
-      // Fall back to canonical US domain when APP_URL is not a valid URL
-    }
-  }
-  return 'https://eliteinfotec.us';
-}
-
-const siteUrl = resolveSiteUrl();
+const siteUrl = resolveUsSiteOrigin();
+const canonicalUrl = `${siteUrl}/`;
+const defaultHref = `${MAIN_SITE_ORIGIN}/`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Hire Dedicated Senior Software Engineers ($15–$20/hr) | EliteInfotec',
+  title: 'Dedicated Software Engineers for US Teams ($15–$20/hr) | EliteInfotec',
   description:
-    'Hire top 3% vetted full-stack, mobile, and AI software engineers in 48 hours at $15–$20/hr. Serving USA, UK, Germany, and UAE teams with 100% IP ownership and a signed NDA.',
+    'Hire top 3% vetted dedicated developers, custom software teams, and SaaS engineers in 48 hours at $15–$20/hr USD. US EST/PST overlap, Mutual NDA & 100% IP ownership.',
   alternates: {
-    canonical: '/',
+    canonical: canonicalUrl,
     languages: {
-      'en-US': '/',
-      'x-default': '/',
+      'en-US': canonicalUrl,
+      'x-default': defaultHref,
     },
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   keywords: [
     'hire dedicated software developers USA',
-    'custom software development company',
-    'offshore software development team',
-    'SaaS development agency',
-    'IT staff augmentation',
-    'React Node Python Flutter developers',
+    'custom software development company US',
+    'SaaS development agency United States',
+    'dedicated developers $15-$20/hr USD',
+    'US IT staff augmentation',
+    'React Node Python Flutter engineers',
   ],
   openGraph: {
-    title: 'Hire Dedicated Senior Software Engineers ($15–$20/hr) | EliteInfotec',
+    title: 'Dedicated Software Engineers for US Teams ($15–$20/hr) | EliteInfotec',
     description:
-      'Scale your engineering team in 48 hours with top 3% vetted full-stack, mobile, and AI developers working in your time zone.',
-    url: '/',
-    siteName: 'EliteInfotec',
+      'Custom software development, dedicated developers, and SaaS engineering for US founders and CTOs—with EST/PST overlap and 100% IP ownership.',
+    url: canonicalUrl,
+    siteName: 'EliteInfotec US',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hire Dedicated Senior Software Engineers ($15–$20/hr) | EliteInfotec',
+    title: 'Dedicated Software Engineers for US Teams ($15–$20/hr) | EliteInfotec',
     description:
-      'Scale your engineering team in 48 hours with top 3% vetted full-stack, mobile, and AI developers working in your time zone.',
+      'Custom software development, dedicated developers, and SaaS engineering for US founders and CTOs—with EST/PST overlap and 100% IP ownership.',
   },
 };
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'EliteInfotec',
-  url: siteUrl,
+  name: 'EliteInfotec US',
+  url: canonicalUrl,
+  sameAs: [defaultHref],
   inLanguage: 'en-US',
   description:
-    'Dedicated senior software engineering teams and custom SaaS, mobile, and AI development for businesses in the USA, UK, Germany, and UAE.',
-  priceRange: '$15-$25/hr',
-  areaServed: [
-    { '@type': 'Country', name: 'United States' },
-    { '@type': 'Country', name: 'United Kingdom' },
-    { '@type': 'Country', name: 'Germany' },
-    { '@type': 'Country', name: 'United Arab Emirates' },
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    reviewCount: '104',
+    'Custom software development, dedicated senior developers, and SaaS engineering teams for United States founders, CTOs, and growing businesses.',
+  priceRange: '$15-$25/hr USD',
+  areaServed: {
+    '@type': 'Country',
+    name: 'United States',
   },
+  availableLanguage: 'English',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

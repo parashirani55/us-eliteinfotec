@@ -65,8 +65,8 @@ export default function TrustAndFormSection() {
               </h2>
             </div>
             <p className="font-body text-sm leading-[22px] text-light-on-surface-variant max-w-md">
-              Built for US, UK, German, and UAE legal standards—your IP, codebase, and data stay
-              protected from day one.
+              Built for United States legal and security standards—your intellectual property,
+              source code, and customer data stay protected from day one.
             </p>
           </div>
 
@@ -270,9 +270,9 @@ export default function TrustAndFormSection() {
                   className="min-h-[44px] rounded border border-light-outline-variant bg-light-surface px-3 py-2 text-light-on-surface font-body text-base sm:text-sm focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                 >
                   <option>US Eastern (EST) · 4+ hrs daily overlap</option>
+                  <option>US Central (CST) · 4+ hrs daily overlap</option>
+                  <option>US Mountain (MST) · 3+ hrs daily overlap</option>
                   <option>US Pacific (PST) · 3+ hrs daily overlap</option>
-                  <option>UK / Germany (GMT / CET) · 5+ hrs daily overlap</option>
-                  <option>UAE (GST) · Full-day overlap</option>
                 </select>
               </div>
 

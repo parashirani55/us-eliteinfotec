@@ -1,25 +1,14 @@
 import type { MetadataRoute } from 'next';
-
-function resolveSiteUrl(): string {
-  const raw = process.env.APP_URL?.trim();
-  if (raw && raw !== 'MY_APP_URL') {
-    try {
-      return new URL(raw).toString().replace(/\/$/, '');
-    } catch {
-      // Fallback
-    }
-  }
-  return 'https://eliteinfotec.us';
-}
+import { resolveUsSiteOrigin } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = resolveSiteUrl();
+  const siteUrl = resolveUsSiteOrigin();
 
   return {
     rules: {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: [`${siteUrl}/sitemap_index.xml`, `${siteUrl}/sitemap.xml`],
   };
 }

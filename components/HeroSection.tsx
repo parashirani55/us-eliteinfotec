@@ -14,7 +14,7 @@ export default function HeroSection() {
           {/* Left Hero Column */}
           <div className="lg:col-span-7 flex flex-col items-start gap-5 sm:gap-6">
             <span className="inline-flex items-center px-3 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-xs font-medium tracking-[0.4px]">
-              USA · UK · UAE · GERMANY
+              UNITED STATES · EST / CST / PST OVERLAP
             </span>
 
             <h1 className="font-headline text-[30px] leading-[36px] sm:text-[44px] sm:leading-[50px] lg:text-[52px] lg:leading-[58px] tracking-[-0.6px] sm:tracking-[-1.2px] font-bold text-light-on-surface text-balance">
@@ -22,8 +22,8 @@ export default function HeroSection() {
             </h1>
 
             <p className="font-body text-sm sm:text-base leading-[24px] sm:leading-[26px] text-light-on-surface-variant max-w-prose text-pretty">
-              Scale your product faster with vetted full-stack, mobile, and AI developers at
-              $15–$20/hr—working in your time zone with 100% IP ownership.
+              Custom software development, dedicated developers, and SaaS engineering for US
+              founders and CTOs at $15–$20/hr USD—working in your time zone with 100% IP ownership.
             </p>
 
             <div className="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">

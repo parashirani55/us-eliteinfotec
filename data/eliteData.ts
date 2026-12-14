@@ -52,15 +52,15 @@ export const TRUST_ITEMS = [
   },
   {
     id: 'tip-overlap',
-    label: '4-Hour Daily Overlap (US/UK/EU/UAE)',
+    label: '4-Hour Daily US Overlap (EST / PST)',
     tooltip:
-      'Guaranteed 4+ hours of live workday overlap for EST/PST, GMT, CET, and GST standups, Slack chats, and sprint reviews.',
+      'Guaranteed 4+ hours of live workday overlap for US Eastern, Central, Mountain, and Pacific standups, Slack chats, and sprint reviews.',
   },
   {
     id: 'tip-ip',
-    label: '100% IP Ownership & Bilateral NDA',
+    label: '100% US IP Ownership & Mutual NDA',
     tooltip:
-      'All source code, GitHub repositories, Figma files, and cloud assets belong 100% to your company under US/UK/EU NDA.',
+      'All source code, GitHub repositories, Figma files, and cloud assets belong 100% to your US company under a Mutual US NDA.',
   },
   {
     id: 'tip-trial',

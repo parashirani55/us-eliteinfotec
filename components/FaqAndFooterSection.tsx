@@ -75,12 +75,12 @@ export default function FaqAndFooterSection({
                 FREQUENTLY ASKED QUESTIONS · SEARCH BY TOPIC OR KEYWORD
               </span>
               <h2 className="font-headline text-[24px] leading-[30px] sm:text-[36px] sm:leading-[44px] tracking-[-0.5px] font-semibold text-light-on-surface">
-                Everything US, UK, German &amp; UAE Teams Ask Before Starting
+                Everything US Founders &amp; CTOs Ask Before Starting
               </h2>
             </div>
             <p className="font-body text-sm leading-[22px] text-light-on-surface-variant max-w-md">
               Switch tabs or combine multiple keywords below to explore answers on dedicated
-              engineering squads, pricing, IP protection, and 48-hour onboarding.
+              developers, USD pricing, US IP protection, and 48-hour onboarding.
             </p>
           </div>
 
@@ -295,7 +295,8 @@ export default function FaqAndFooterSection({
                 />
               </div>
               <p className="font-body text-sm text-light-on-primary/75 max-w-sm">
-                Dedicated senior engineering squads for USA, UK, Germany, and UAE teams.
+                Custom software development, dedicated developers, and SaaS engineering for US
+                businesses.
               </p>
             </div>
 
@@ -304,7 +305,7 @@ export default function FaqAndFooterSection({
               className="flex flex-wrap items-center gap-4 font-body text-sm text-light-on-primary/80"
             >
               <a href="#identity" className="hover:text-light-on-primary">
-                Capabilities
+                Services
               </a>
               <a href="#engagement" className="hover:text-light-on-primary">
                 48-Hr Kickoff
@@ -320,6 +321,13 @@ export default function FaqAndFooterSection({
               </a>
               <a href="#discovery-form" className="text-light-secondary-container hover:underline">
                 Book NDA
+              </a>
+              <a
+                href="https://eliteinfotec.in/"
+                rel="noopener noreferrer"
+                className="hover:text-light-on-primary"
+              >
+                Global Site
               </a>
             </nav>
 
@@ -339,9 +347,9 @@ export default function FaqAndFooterSection({
           </div>
 
           <div className="pt-4 border-t border-light-on-primary/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-body text-xs text-light-on-primary/65">
-            <span>© 2026 EliteInfotec. All rights reserved.</span>
+            <span>© 2026 EliteInfotec US. All rights reserved.</span>
             <span>
-              100% US IP Ownership · Mutual NDA · SOC2 &amp; GDPR Aligned · 14-Day Risk-Free Trial
+              100% US IP Ownership · Mutual US NDA · USD Billing · 14-Day Risk-Free Trial
             </span>
           </div>
         </div>

@@ -9,9 +9,9 @@ interface ReviewsSectionProps {
 }
 
 const REGION_TABS: { key: ReviewRegion; label: string }[] = [
-  { key: 'all', label: 'All Regions (104)' },
-  { key: 'us', label: 'USA (42)' },
-  { key: 'ukde', label: 'UK & Germany (34)' },
+  { key: 'us', label: 'US Clients (42)' },
+  { key: 'all', label: 'All Global (104)' },
+  { key: 'ukde', label: 'UK & Europe (34)' },
   { key: 'uae', label: 'UAE (28)' },
 ];
 
@@ -29,7 +29,7 @@ function getInitials(name: string): string {
 }
 
 export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
-  const [region, setRegion] = useState<ReviewRegion>('all');
+  const [region, setRegion] = useState<ReviewRegion>('us');
   const [slideIndex, setSlideIndex] = useState(0);
   const [hoverPaused, setHoverPaused] = useState(false);
 
@@ -73,7 +73,7 @@ export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
           <div className="flex flex-col gap-1 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-label text-xs font-medium tracking-[0.4px] text-light-secondary">
-                VERIFIED CLIENT REVIEWS · 4.9 / 5.0 (104 REVIEWS)
+                CLIENT REVIEWS · US &amp; INTERNATIONAL TEAMS
               </span>
               <span className="inline-flex items-center gap-0.5 text-light-secondary" aria-label="4.9 out of 5 stars">
                 {[0, 1, 2, 3, 4].map((s) => (
@@ -82,7 +82,7 @@ export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
               </span>
             </div>
             <h2 className="font-headline text-[24px] leading-[30px] sm:text-[36px] sm:leading-[44px] tracking-[-0.5px] font-semibold text-light-on-surface">
-              What 100+ Global Founders &amp; CTOs Say
+              What US Founders &amp; CTOs Say
             </h2>
           </div>
 
@@ -220,8 +220,8 @@ export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
               Have questions about scope, timeline, or compliance?
             </h3>
             <p className="font-body text-sm text-light-surface-container-low">
-              Start a live technical conversation with our US solutions lead—get architecture
-              feedback and ballpark estimates in under 10 minutes.
+              Start a live technical conversation with our US solutions desk—get architecture
+              feedback and USD estimates in under 10 minutes.
             </p>
           </div>
           <div className="w-full lg:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
