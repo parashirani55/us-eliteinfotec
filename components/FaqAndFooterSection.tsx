@@ -277,21 +277,21 @@ export default function FaqAndFooterSection({
       </section>
 
       {/* Footer */}
-      <footer className="bg-light-primary text-light-on-primary border-t border-light-on-primary/15">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-5">
+      <footer className="bg-light-surface-container-lowest text-light-on-surface border-t border-light-outline-variant">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col gap-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <div className="px-2.5 py-1.5 rounded bg-light-surface-container-lowest inline-flex items-center self-start">
+              <div className="px-2.5 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant inline-flex items-center self-start">
                 <SafeImage
                   src={IMAGES.logo}
                   alt="EliteInfotec"
                   width={132}
                   height={24}
                   isLogo
-                  className="h-6 w-auto object-contain"
+                  className="h-6 w-auto object-contain object-left"
                 />
               </div>
-              <p className="font-body text-sm text-light-on-primary/75 max-w-sm">
+              <p className="font-body text-sm text-light-on-surface-variant max-w-sm">
                 Custom software development, dedicated developers, and SaaS engineering for US
                 businesses.
               </p>
@@ -299,51 +299,51 @@ export default function FaqAndFooterSection({
 
             <nav
               aria-label="Footer Navigation"
-              className="flex flex-wrap items-center gap-4 font-body text-sm text-light-on-primary/80"
+              className="flex flex-wrap items-center gap-4 font-body text-sm text-light-on-surface-variant"
             >
-              <a href="#identity" className="hover:text-light-on-primary">
+              <a href="#identity" className="hover:text-light-primary">
                 Services
               </a>
-              <a href="#engagement" className="hover:text-light-on-primary">
+              <a href="#engagement" className="hover:text-light-primary">
                 48-Hr Kickoff
               </a>
-              <a href="#calculator" className="hover:text-light-on-primary">
+              <a href="#calculator" className="hover:text-light-primary">
                 Pricing
               </a>
-              <a href="#reviews" className="hover:text-light-on-primary">
+              <a href="#reviews" className="hover:text-light-primary">
                 Reviews
               </a>
-              <a href="#faq" className="hover:text-light-on-primary">
+              <a href="#faq" className="hover:text-light-primary">
                 FAQ
               </a>
-              <a href="#discovery-form" className="text-light-secondary-container hover:underline">
+              <a href="#discovery-form" className="text-light-primary font-semibold hover:underline">
                 Book NDA
               </a>
               <a
                 href="https://eliteinfotec.in/"
                 rel="noopener noreferrer"
-                className="hover:text-light-on-primary"
+                className="hover:text-light-primary"
               >
                 Global Site
               </a>
             </nav>
 
-            <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-light-on-primary/80">
+            <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-light-on-surface-variant">
               <a
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-light-secondary-container hover:underline tabular-nums"
+                className="text-light-primary hover:underline tabular-nums font-medium"
               >
                 WhatsApp: +91 812 823 4673
               </a>
-              <a href="mailto:info@eliteinfotec.in" className="hover:text-light-on-primary">
+              <a href="mailto:info@eliteinfotec.in" className="hover:text-light-primary">
                 info@eliteinfotec.in
               </a>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-light-on-primary/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-body text-xs text-light-on-primary/65">
+          <div className="pt-4 border-t border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-body text-xs text-light-on-surface-variant">
             <span>© 2026 EliteInfotec US. All rights reserved.</span>
             <span>
               100% US IP Ownership · Mutual US NDA · USD Billing · 14-Day Risk-Free Trial
