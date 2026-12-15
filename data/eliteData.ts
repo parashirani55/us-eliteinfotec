@@ -13,7 +13,7 @@ export function whatsappUrl(text?: string): string {
 }
 
 export const IMAGES = {
-  logo: 'https://lh3.googleusercontent.com/aida/ALJJyrDW1xUjFgmqdFj_2Qs7NTXQ_m3ZfMv8rcuNbNZCKV1JZBL5gE9l0JNKWuPG32Pyyhtapy8vE-I01H3xbPskyUEhvrW7Leel5EvVq5Jq-9zL7mDioIvqYWk3m0R5E9pfViXC4R3QfuRdktZrecMvxMMuTJRNr69aRytKyF1Zq8rB4oOykF7EpQLJLukD67hty0BmRQay66pa4VuKx7KrSrMYMPin4VUbdEmKkvdJOC6p_MOO7PEMi53O-Fqtsg',
+  logo: '/assets/aistudio/E-1.1_2cf10262.png',
   vesionUs:
     'https://lh3.googleusercontent.com/aida/ALJJyrDhAxEz3WNh1cnNipEBzdcEqM5BOc26K6vf2io5_GCCjrxsNvzwWiA-lwthxtCHiQBc21p17SRjXS-pOG4YA90_lJxDjIB_fhC2Gwjg-fhOFyHHcC8Hd5dHNYV1WFm_NUk30I8mBR_cEViglAcmMdq9xNov1ta0kkP4YfLkwUOLgRVNoN5sKcAILZSm4frQr599bAqI9OIN0FpY7-6Wck5zNGN075w55Koohkf8zwWIcOiKWYkH4RflHg',
   setdigitCrm:
