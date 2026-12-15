@@ -57,9 +57,10 @@ export default function SafeImage({
   }
 
   const handleError = () => {
+    if (isLogo) return;
     setStageBySrc((prev) => {
       const current = prev[src] ?? 'primary';
-      if (current === 'primary' && fallbackSrc && !isLogo) {
+      if (current === 'primary' && fallbackSrc) {
         return { ...prev, [src]: 'fallback' };
       }
       return { ...prev, [src]: 'empty' };
