@@ -23,8 +23,10 @@ export default function HeroSection() {
 
             <p className="font-body text-sm sm:text-base leading-[24px] sm:leading-[26px] text-light-on-surface-variant max-w-prose text-pretty">
               Custom software development, dedicated developers, and SaaS engineering for US
-              founders and CTOs at $15–$20/hr USD—working in your time zone with 100% IP ownership.
+              founders and CTOs at $15–$20/hr USD with guaranteed time zone overlap and 100% IP ownership.
             </p>
+
+
 
             <div className="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a

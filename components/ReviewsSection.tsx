@@ -220,8 +220,7 @@ export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
               Have questions about scope, timeline, or compliance?
             </h3>
             <p className="font-body text-sm text-light-surface-container-low">
-              Start a live technical conversation with our US solutions desk—get architecture
-              feedback and USD estimates in under 10 minutes.
+              Get technical scoping and USD estimates in under 10 minutes.
             </p>
           </div>
           <div className="w-full lg:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">

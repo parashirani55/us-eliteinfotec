@@ -41,8 +41,7 @@ export default function CapabilitiesSection() {
               </h2>
             </div>
             <p className="lg:col-span-5 font-body text-sm leading-[22px] text-light-on-surface-variant">
-              Led by Founder &amp; CEO Dhrumil Chauhan and CTO Paras Hirani, EliteInfotec is a
-              dedicated software product engineering firm—not a low-cost outsourcing broker.
+              EliteInfotec delivers senior engineering squads for US tech leaders with 100% IP ownership and direct time zone overlap.
             </p>
           </div>
 

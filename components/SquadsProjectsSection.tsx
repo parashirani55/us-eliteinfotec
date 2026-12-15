@@ -68,10 +68,7 @@ export default function SquadsProjectsSection() {
               <h2 className="font-headline text-[24px] leading-[30px] sm:text-[36px] sm:leading-[44px] tracking-[-0.5px] font-semibold text-light-on-surface">
                 IT Staff Augmentation: Pre-Vetted Senior Developers
               </h2>
-              <p className="font-body text-sm leading-[22px] text-light-on-surface-variant">
-                Every engineer passes a 4-stage technical and communication filter before you ever
-                see their profile—only the top 3% make the cut.
-              </p>
+
             </div>
 
             <div className="w-full sm:w-auto self-start lg:self-auto shrink-0">

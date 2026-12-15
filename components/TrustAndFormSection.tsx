@@ -65,8 +65,7 @@ export default function TrustAndFormSection() {
               </h2>
             </div>
             <p className="font-body text-sm leading-[22px] text-light-on-surface-variant max-w-md">
-              Built for United States legal and security standards—your intellectual property,
-              source code, and customer data stay protected from day one.
+              Your intellectual property, source code, and customer data stay protected from day one.
             </p>
           </div>
 

@@ -554,7 +554,7 @@ export const SOLUTION_CARDS: SolutionCard[] = [
     metric: '50–70% SAVED',
     title: 'Dedicated Senior Teams at 60–75% Lower Cost',
     description:
-      'Replace $180K+ domestic hiring overhead with top 3% vetted senior full-stack squads at $15–$20/hr—zero payroll taxes, recruiting fees, or bench lock-in.',
+      'Scale your product engineering team with dedicated senior full-stack squads at $15–$20/hr.',
     stack: ['React', 'Node.js', 'Python', 'Flutter'],
     waMessage: 'Hi EliteInfotec, I want to reduce our US engineering costs with a dedicated pod.',
   },
@@ -890,7 +890,7 @@ export const VETTING_STAGES = [
     badge: 'ZERO HR',
     highlight: false,
     title: 'Dedicated Management',
-    desc: 'Zero HR overhead—we handle payroll, local compliance, benefits, and continuous Architect oversight.',
+    desc: 'We handle payroll, local compliance, benefits, and continuous Architect oversight.',
     footer: '14-Day Risk-Free Replacement',
   },
 ];
@@ -1057,9 +1057,9 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         [IMAGES.stellaSecurity, '02 / 03 · SOC2 & Audit Security Controls'],
         [IMAGES.uiuxSystem, '03 / 03 · Design System & Component Kit'],
       ],
-      title: 'Cross-Border Settlement Engine',
+      title: 'Settlement & Ledger Engine',
       summary:
-        'Refactored legacy Stripe webhook pipelines into idempotent microservices, passing SOC2 Type II audit with zero downtime.',
+        'Refactored legacy webhook pipelines into idempotent microservices, passing SOC2 Type II audit with zero downtime.',
       stack: ['Node.js', 'PostgreSQL', 'AWS'],
       briefTag: 'CASE STUDY GALLERY · FINTECH #01',
       briefDetail:
