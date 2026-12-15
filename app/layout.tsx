@@ -55,6 +55,11 @@ export const metadata: Metadata = {
     'US IT staff augmentation',
     'React Node Python Flutter engineers',
   ],
+  icons: {
+    icon: '/assets/aistudio/E-1.1_2cf10262.png',
+    shortcut: '/assets/aistudio/E-1.1_2cf10262.png',
+    apple: '/assets/aistudio/E-1.1_2cf10262.png',
+  },
   openGraph: {
     title: 'Dedicated Software Engineers for US Teams ($15–$20/hr) | EliteInfotec',
     description:
