@@ -37,18 +37,7 @@ export default function SafeImage({
   const fallbackSrc = FALLBACK_IMAGES[src];
   const activeSrc = stage === 'primary' ? src : fallbackSrc;
 
-  if (isLogo && stage !== 'primary') {
-    return (
-      <span
-        className={`inline-flex items-baseline gap-0.5 font-headline text-xl font-bold tracking-tight whitespace-nowrap select-none ${
-          darkSurface ? 'text-light-on-primary' : 'text-light-primary'
-        }`}
-      >
-        <span>Elite</span>
-        <span className="text-light-secondary">Infotec</span>
-      </span>
-    );
-  }
+
 
   if (stage === 'empty' || !activeSrc) {
     return (
