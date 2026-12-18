@@ -19,7 +19,6 @@ const poppins = Poppins({
 
 const siteUrl = resolveUsSiteOrigin();
 const canonicalUrl = `${siteUrl}/`;
-const defaultHref = `${MAIN_SITE_ORIGIN}/`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
     canonical: canonicalUrl,
     languages: {
       'en-US': canonicalUrl,
-      'x-default': defaultHref,
+      'x-default': canonicalUrl,
     },
   },
   robots: {
@@ -75,7 +74,7 @@ const jsonLd = {
   '@type': 'ProfessionalService',
   name: 'EliteInfotec US',
   url: canonicalUrl,
-  sameAs: [defaultHref],
+  sameAs: [`${MAIN_SITE_ORIGIN}/`],
   inLanguage: 'en-US',
   description:
     'Custom software development, dedicated senior developers, and SaaS engineering teams for United States founders, CTOs, and growing businesses.',

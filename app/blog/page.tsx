@@ -6,7 +6,7 @@ import SubpageFooter from '@/components/SubpageFooter';
 import { BannerArchitectureSvg } from '@/components/ArchitectureSvgs';
 import { BLOG_POSTS } from '@/data/blogPosts';
 import { whatsappUrl } from '@/data/eliteData';
-import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
+import { resolveUsSiteOrigin } from '@/lib/site';
 
 const siteUrl = resolveUsSiteOrigin();
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/blog`,
     languages: {
       'en-US': `${siteUrl}/blog`,
-      'x-default': `${MAIN_SITE_ORIGIN}/`,
+      'x-default': `${siteUrl}/blog`,
     },
   },
 };

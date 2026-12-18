@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SubpageFooter from '@/components/SubpageFooter';
-import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
+import { resolveUsSiteOrigin } from '@/lib/site';
 
 const siteUrl = resolveUsSiteOrigin();
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/terms-of-service`,
     languages: {
       'en-US': `${siteUrl}/terms-of-service`,
-      'x-default': `${MAIN_SITE_ORIGIN}/`,
+      'x-default': `${siteUrl}/terms-of-service`,
     },
   },
 };

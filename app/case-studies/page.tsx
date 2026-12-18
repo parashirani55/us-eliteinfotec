@@ -9,7 +9,7 @@ import TrustTooltip from '@/components/TrustTooltip';
 import { BannerArchitectureSvg, CaseStudySvgGraphic } from '@/components/ArchitectureSvgs';
 import { ProjectField, whatsappUrl } from '@/data/eliteData';
 import { getVerbalization } from '@/data/verbalizations';
-import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
+import { resolveUsSiteOrigin } from '@/lib/site';
 
 const siteUrl = resolveUsSiteOrigin();
 
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/case-studies`,
     languages: {
       'en-US': `${siteUrl}/case-studies`,
-      'x-default': `${MAIN_SITE_ORIGIN}/`,
+      'x-default': `${siteUrl}/case-studies`,
     },
   },
 };

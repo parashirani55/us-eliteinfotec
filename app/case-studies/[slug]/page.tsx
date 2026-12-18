@@ -22,7 +22,7 @@ import {
   getProjectCaseBySlug,
   whatsappUrl,
 } from '@/data/eliteData';
-import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
+import { resolveUsSiteOrigin } from '@/lib/site';
 
 const siteUrl = resolveUsSiteOrigin();
 
@@ -51,7 +51,7 @@ export async function generateMetadata({
       canonical: `${siteUrl}/case-studies/${project.slug}`,
       languages: {
         'en-US': `${siteUrl}/case-studies/${project.slug}`,
-        'x-default': `${MAIN_SITE_ORIGIN}/`,
+        'x-default': `${siteUrl}/case-studies/${project.slug}`,
       },
     },
   };

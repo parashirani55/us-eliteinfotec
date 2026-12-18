@@ -7,7 +7,7 @@ import SubpageFooter from '@/components/SubpageFooter';
 import TrustTooltip from '@/components/TrustTooltip';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/data/blogPosts';
 import { getVerbalization } from '@/data/verbalizations';
-import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
+import { resolveUsSiteOrigin } from '@/lib/site';
 
 const siteUrl = resolveUsSiteOrigin();
 
@@ -35,7 +35,7 @@ export async function generateMetadata({
       canonical: `${siteUrl}/blog/${post.slug}`,
       languages: {
         'en-US': `${siteUrl}/blog/${post.slug}`,
-        'x-default': `${MAIN_SITE_ORIGIN}/`,
+        'x-default': `${siteUrl}/blog/${post.slug}`,
       },
     },
   };

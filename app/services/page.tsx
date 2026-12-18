@@ -21,7 +21,7 @@ import { BannerArchitectureSvg } from '@/components/ArchitectureSvgs';
 import TrustTooltip from '@/components/TrustTooltip';
 import { whatsappUrl } from '@/data/eliteData';
 import { getVerbalization } from '@/data/verbalizations';
-import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
+import { resolveUsSiteOrigin } from '@/lib/site';
 
 const siteUrl = resolveUsSiteOrigin();
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/services`,
     languages: {
       'en-US': `${siteUrl}/services`,
-      'x-default': `${MAIN_SITE_ORIGIN}/`,
+      'x-default': `${siteUrl}/services`,
     },
   },
 };

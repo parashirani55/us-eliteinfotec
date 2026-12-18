@@ -1,11 +1,34 @@
 import type { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '@/data/blogPosts';
 import { ALL_PROJECT_CASES } from '@/data/eliteData';
-import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
+import { resolveUsSiteOrigin } from '@/lib/site';
+
+export const revalidate = 3600;
+
+const SITE_LAST_MODIFIED = new Date('2026-12-18T00:00:00.000Z');
+
+const HIGH_PRIORITY_PATHS = new Set([
+  '/services',
+  '/pricing',
+  '/about',
+  '/case-studies',
+  '/contact',
+  '/dedicated-developers-us',
+  '/custom-software-development-us',
+  '/saas-development-agency-us',
+  '/dedicated-engineering-squads-us',
+  '/it-staff-augmentation-us',
+]);
+
+const UTILITY_PATHS = new Set([
+  '/privacy-policy',
+  '/terms-of-service',
+  '/client-portal',
+  '/client-onboarding',
+]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = resolveUsSiteOrigin();
-  const mainHome = `${MAIN_SITE_ORIGIN}/`;
 
   const staticPaths = [
     '',
@@ -42,25 +65,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/global-delivery-centers',
   ];
 
-  const allPaths = [
-    ...staticPaths,
-    ...BLOG_POSTS.map((post) => `/blog/${post.slug}`),
-    ...ALL_PROJECT_CASES.map((item) => `/case-studies/${item.slug}`),
-  ];
-
-  return allPaths.map((path) => {
+  const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => {
     const url = path === '' ? `${siteUrl}/` : `${siteUrl}${path}`;
+    const priority =
+      path === '' ? 1.0 : HIGH_PRIORITY_PATHS.has(path) ? 0.9 : UTILITY_PATHS.has(path) ? 0.4 : 0.8;
+    const changeFrequency = UTILITY_PATHS.has(path) ? 'monthly' : 'weekly';
+
     return {
       url,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: path === '' ? 1 : 0.8,
-      alternates: {
-        languages: {
-          'en-US': url,
-          'x-default': mainHome,
-        },
-      },
+      lastModified: SITE_LAST_MODIFIED,
+      changeFrequency,
+      priority,
     };
   });
+
+  const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => {
+    const parsed = new Date(post.date);
+    const lastModified = Number.isNaN(parsed.getTime()) ? SITE_LAST_MODIFIED : parsed;
+    return {
+      url: `${siteUrl}/blog/${post.slug}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    };
+  });
+
+  const caseStudyEntries: MetadataRoute.Sitemap = ALL_PROJECT_CASES.map((item) => ({
+    url: `${siteUrl}/case-studies/${item.slug}`,
+    lastModified: SITE_LAST_MODIFIED,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  return [...staticEntries, ...blogEntries, ...caseStudyEntries];
 }

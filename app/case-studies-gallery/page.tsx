@@ -6,7 +6,7 @@ import SubpageFooter from '@/components/SubpageFooter';
 import MotionShell from '@/components/MotionShell';
 import { BannerArchitectureSvg, CaseStudySvgGraphic } from '@/components/ArchitectureSvgs';
 import { ALL_PROJECT_CASES, PROJECT_FIELDS, whatsappUrl } from '@/data/eliteData';
-import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
+import { resolveUsSiteOrigin } from '@/lib/site';
 
 const siteUrl = resolveUsSiteOrigin();
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/case-studies-gallery`,
     languages: {
       'en-US': `${siteUrl}/case-studies-gallery`,
-      'x-default': `${MAIN_SITE_ORIGIN}/`,
+      'x-default': `${siteUrl}/case-studies-gallery`,
     },
   },
 };

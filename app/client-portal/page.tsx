@@ -3,7 +3,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SubpageFooter from '@/components/SubpageFooter';
 import ClientPortalLoginForm from '@/components/ClientPortalLoginForm';
 import { BannerArchitectureSvg } from '@/components/ArchitectureSvgs';
-import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
+import { resolveUsSiteOrigin } from '@/lib/site';
 
 const siteUrl = resolveUsSiteOrigin();
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/client-portal`,
     languages: {
       'en-US': `${siteUrl}/client-portal`,
-      'x-default': `${MAIN_SITE_ORIGIN}/`,
+      'x-default': `${siteUrl}/client-portal`,
     },
   },
 };

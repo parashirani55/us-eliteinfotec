@@ -3,7 +3,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SubpageFooter from '@/components/SubpageFooter';
 import ClientOnboardingForm from '@/components/ClientOnboardingForm';
 import { BannerArchitectureSvg, SplitWorkflowSvg } from '@/components/ArchitectureSvgs';
-import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
+import { resolveUsSiteOrigin } from '@/lib/site';
 
 const siteUrl = resolveUsSiteOrigin();
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/client-onboarding`,
     languages: {
       'en-US': `${siteUrl}/client-onboarding`,
-      'x-default': `${MAIN_SITE_ORIGIN}/`,
+      'x-default': `${siteUrl}/client-onboarding`,
     },
   },
 };
