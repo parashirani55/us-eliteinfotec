@@ -1,14 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import Link from 'next/link';
 import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCheck,
-  FileText,
   Filter,
+  Info,
   MessageCircle,
   Rocket,
   UserCheck,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   PROJECT_FIELDS,
   PROJECTS_BY_FIELD,
@@ -18,13 +23,22 @@ import {
   VETTING_STAGES,
   whatsappUrl,
 } from '@/data/eliteData';
-import SafeImage from './SafeImage';
+import { getVerbalization } from '@/data/verbalizations';
+import { CaseStudySvgGraphic } from './ArchitectureSvgs';
+import {
+  EASE_OUT_EXPO,
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+  TabHighlight,
+} from './MotionPrimitives';
+import TrustTooltip from './TrustTooltip';
 
 const VETTING_ICONS = [Filter, ClipboardCheck, Rocket, UserCheck];
 
 const POD_TABS: { key: PodKey; label: string }[] = [
   { key: 'saas', label: 'Full-Stack SaaS' },
-  { key: 'ai', label: 'AI & Data' },
+  { key: 'ai', label: 'Data & Backend' },
   { key: 'mobile', label: 'Mobile Apps' },
   { key: 'legacy', label: 'Cloud & Legacy' },
 ];
@@ -32,24 +46,31 @@ const POD_TABS: { key: PodKey; label: string }[] = [
 export default function SquadsProjectsSection() {
   const [podKey, setPodKey] = useState<PodKey>('saas');
   const [projectField, setProjectField] = useState<ProjectField>('fintech');
-  const [projectIdx, setProjectIdx] = useState<number>(0);
-  const [galleryIdx, setGalleryIdx] = useState<number>(0);
+
+  const tablistRef = useRef<HTMLDivElement>(null);
+  const tabButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const podMembers = SQUAD_PODS[podKey];
   const activeProjects = PROJECTS_BY_FIELD[projectField];
-  const activeProject = activeProjects[projectIdx] || activeProjects[0];
-  const activeGallery = activeProject.gallery;
-  const activeImagePair = activeGallery[galleryIdx] || activeGallery[0];
+
+  const scrollTabIntoView = (field: ProjectField) => {
+    const container = tablistRef.current;
+    const btn = tabButtonRefs.current[field];
+    if (container && btn) {
+      const targetLeft = btn.offsetLeft - container.clientWidth / 2 + btn.clientWidth / 2;
+      container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+  };
 
   const handleFieldChange = (field: ProjectField) => {
     setProjectField(field);
-    setProjectIdx(0);
-    setGalleryIdx(0);
+    scrollTabIntoView(field);
   };
 
-  const handleSelectProject = (idx: number) => {
-    setProjectIdx(idx);
-    setGalleryIdx(0);
+  const stepProjectField = (delta: number) => {
+    const currentIdx = PROJECT_FIELDS.findIndex((f) => f.key === projectField);
+    const nextIdx = (currentIdx + delta + PROJECT_FIELDS.length) % PROJECT_FIELDS.length;
+    handleFieldChange(PROJECT_FIELDS[nextIdx].key);
   };
 
   return (
@@ -57,18 +78,17 @@ export default function SquadsProjectsSection() {
       {/* 8. On-Demand Senior Engineering Squads (4-Stage Vetting) */}
       <section
         id="squads"
-        className="py-12 sm:py-16 border-b border-light-outline-variant bg-light-surface"
+        className="py-14 sm:py-20 border-b border-light-outline-variant bg-light-surface"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="flex flex-col gap-1 max-w-2xl">
-              <span className="font-label text-xs font-medium tracking-[0.4px] text-light-primary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-9">
+          <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="flex flex-col gap-1.5 max-w-2xl">
+              <span className="font-mono text-xs font-medium tracking-[0.5px] text-light-secondary uppercase">
                 IT STAFF AUGMENTATION · 48-HOUR ONBOARDING
               </span>
-              <h2 className="font-headline text-[24px] leading-[30px] sm:text-[36px] sm:leading-[44px] tracking-[-0.5px] font-semibold text-light-on-surface">
+              <h2 className="font-headline text-[26px] leading-[32px] sm:text-[36px] sm:leading-[44px] tracking-[-0.6px] font-semibold text-light-on-surface">
                 IT Staff Augmentation: Pre-Vetted Senior Developers
               </h2>
-
             </div>
 
             <div className="w-full sm:w-auto self-start lg:self-auto shrink-0">
@@ -78,66 +98,79 @@ export default function SquadsProjectsSection() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-body text-sm font-semibold hover:opacity-95 transition-opacity whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-sm font-semibold hover:-translate-y-0.5 hover:opacity-95 transition-all duration-200 whitespace-nowrap shrink-0"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Request Vetted CVs</span>
               </a>
             </div>
-          </div>
+          </Reveal>
 
           {/* 4-Stage Vetting Pipeline */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {VETTING_STAGES.map((item, idx) => {
               const Icon = VETTING_ICONS[idx];
+              const align = idx === 0 ? 'left' : idx === VETTING_STAGES.length - 1 ? 'right' : 'center';
               return (
-                <div
-                  key={item.stage}
-                  className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4"
-                >
-                  <div className="flex flex-col gap-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-light-primary">{item.stage}</span>
-                      <span
-                        className={`px-2 py-0.5 rounded font-mono text-xs ${
-                          item.highlight
-                            ? 'bg-light-secondary-container text-light-on-secondary-container'
-                            : 'bg-light-surface-container-low text-light-secondary'
-                        }`}
-                      >
-                        {item.badge}
-                      </span>
+                <StaggerItem key={item.stage} className="h-full">
+                  <TrustTooltip
+                    fullWidth
+                    align={align}
+                    eyebrow={`${item.stage} · ${item.badge}`}
+                    content={getVerbalization(item.stage)}
+                    className="h-full group cursor-help rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  >
+                    <div className="w-full h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-4 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-light-primary">
+                      <div className="flex flex-col gap-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs text-light-primary">{item.stage}</span>
+                          <span
+                            className={`inline-flex items-center gap-1.5 font-mono text-xs font-medium ${
+                              item.highlight ? 'text-light-secondary' : 'text-light-on-surface-variant'
+                            }`}
+                          >
+                            {item.highlight && (
+                              <span
+                                className="w-1.5 h-1.5 rounded-full bg-light-secondary"
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span>{item.badge}</span>
+                            <Info className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
+                          </span>
+                        </div>
+                        <div
+                          className={`w-10 h-10 rounded-lg bg-light-surface-container-low flex items-center justify-center ${
+                            idx >= 2 ? 'text-light-secondary' : 'text-light-primary'
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <h3 className="font-headline text-xl font-semibold text-light-on-surface">
+                          {item.title}
+                        </h3>
+                        <p className="font-body text-sm leading-[22px] text-light-on-surface-variant">
+                          {item.desc}
+                        </p>
+                      </div>
+                      <div className="pt-3 border-t border-light-outline-variant font-mono text-xs text-light-on-surface-variant">
+                        {item.footer}
+                      </div>
                     </div>
-                    <div
-                      className={`w-10 h-10 rounded bg-light-surface-container-low flex items-center justify-center ${
-                        idx >= 2 ? 'text-light-secondary' : 'text-light-primary'
-                      }`}
-                    >
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-headline text-xl font-semibold text-light-on-surface">
-                      {item.title}
-                    </h3>
-                    <p className="font-body text-sm leading-[22px] text-light-on-surface-variant">
-                      {item.desc}
-                    </p>
-                  </div>
-                  <div className="pt-2.5 border-t border-light-outline-variant font-mono text-xs text-light-on-surface-variant">
-                    {item.footer}
-                  </div>
-                </div>
+                  </TrustTooltip>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
 
           {/* Interactive Sample Squad Pod Explorer */}
-          <div className="bg-light-surface-container-low border border-light-outline-variant rounded-2xl p-4 sm:p-6 flex flex-col gap-4">
+          <div className="bg-light-surface-container-low border border-light-outline-variant rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
-                <span className="font-label text-xs font-medium tracking-[0.4px] text-light-secondary">
+                <span className="font-mono text-xs font-medium tracking-[0.5px] text-light-secondary uppercase">
                   READY-TO-DEPLOY PODS
                 </span>
-                <h3 className="font-headline text-xl font-semibold text-light-on-surface">
+                <h3 className="font-headline text-xl font-semibold text-light-on-surface mt-0.5">
                   Preview Pre-Vetted Senior Squad Compositions
                 </h3>
               </div>
@@ -156,161 +189,75 @@ export default function SquadsProjectsSection() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setPodKey(tab.key)}
-                      className={`min-h-[40px] px-3 py-1.5 rounded-sm font-body text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      className={`relative min-h-[40px] px-3 py-1.5 rounded-lg font-body text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
                         active
-                          ? 'bg-light-primary text-light-on-primary'
+                          ? 'text-light-on-primary'
                           : 'text-light-on-surface-variant hover:text-light-on-surface'
                       }`}
                     >
-                      {tab.label}
+                      {active && (
+                        <TabHighlight
+                          layoutId="pod-tab-active"
+                          className="absolute inset-0 rounded-lg bg-light-primary"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {podMembers.map((member, mIdx) => (
-                <div
-                  key={`${podKey}-${member.role}`}
-                  className={`bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3 ${
-                    mIdx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
-                  }`}
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <div
-                        className={`w-10 h-10 rounded-full ${member.tone} flex items-center justify-center font-headline text-sm font-semibold shrink-0`}
-                        aria-hidden="true"
-                      >
-                        {member.init}
-                      </div>
-                      <div>
-                        <div className="font-headline text-base font-semibold text-light-on-surface">
-                          {member.role}
-                        </div>
-                        <div className="font-body text-xs text-light-on-surface-variant">
-                          {member.exp}
-                        </div>
-                      </div>
-                    </div>
-                    <span className="px-2 py-0.5 rounded bg-light-surface-container-low font-mono text-xs text-light-secondary shrink-0 tabular-nums">
-                      {member.rate}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 font-mono text-xs text-light-primary">
-                    {member.stack.map((tech, idx) => (
-                      <span key={tech} className="inline-flex items-center gap-1.5">
-                        {idx > 0 && (
-                          <span className="text-light-outline" aria-hidden="true">
-                            ·
-                          </span>
-                        )}
-                        <span>{tech}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Field-Wise Projects & Future Case Studies */}
-      <section
-        id="projects"
-        className="py-12 sm:py-16 border-b border-light-outline-variant bg-light-surface"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-              <div className="flex flex-col gap-1 max-w-2xl">
-                <span className="font-label text-xs font-medium tracking-[0.4px] text-light-primary">
-                  CLIENT PORTFOLIO · 8 INDUSTRIES · 24 CASE STUDIES
-                </span>
-                <h2 className="font-headline text-[24px] leading-[30px] sm:text-[36px] sm:leading-[44px] tracking-[-0.5px] font-semibold text-light-on-surface">
-                  Software Development Case Studies by Industry
-                </h2>
-              </div>
-              <p className="font-body text-sm leading-[22px] text-light-on-surface-variant max-w-md">
-                Select an industry below to explore 3 delivered projects, each with a multi-screen
-                image gallery and architecture brief.
-              </p>
-            </div>
-
-            <div
-              className="flex sm:flex-wrap overflow-x-auto gap-1.5 p-1.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant"
-              role="tablist"
-              aria-label="Project Industry Fields"
-            >
-              {PROJECT_FIELDS.map((field) => {
-                const active = projectField === field.key;
-                return (
-                  <button
-                    key={field.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => handleFieldChange(field.key)}
-                    className={`min-h-[40px] px-3 py-1.5 rounded-sm font-body text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                      active
-                        ? 'bg-light-primary text-light-on-primary'
-                        : 'text-light-on-surface-variant hover:text-light-on-surface'
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={podKey}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+              >
+                {podMembers.map((member, mIdx) => (
+                  <div
+                    key={`${podKey}-${member.role}`}
+                    className={`bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col justify-between gap-3.5 transition-colors hover:border-light-primary ${
+                      mIdx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
                     }`}
                   >
-                    {field.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 3-Card Project Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {activeProjects.map((proj, idx) => {
-              const active = idx === projectIdx;
-              return (
-                <article
-                  key={`${projectField}-${proj.title}`}
-                  className={`h-full bg-light-surface-container-lowest rounded-xl overflow-hidden flex flex-col justify-between transition-colors ${
-                    idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
-                  } ${
-                    active
-                      ? 'border-2 border-light-primary'
-                      : 'border border-light-outline-variant hover:border-light-primary'
-                  }`}
-                >
-                  <div>
-                    <div className="relative aspect-video bg-light-surface-container-low overflow-hidden">
-                      <SafeImage src={proj.img} alt={proj.title} fill className="object-cover" />
-                      <span
-                        className={`absolute top-3 right-3 px-2.5 py-0.5 rounded font-mono text-xs font-medium ${
-                          active
-                            ? 'bg-light-secondary-container text-light-on-secondary-container'
-                            : 'bg-light-surface-container-lowest text-light-secondary'
-                        }`}
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div
+                          className={`w-10 h-10 rounded-full ${member.tone} flex items-center justify-center font-headline text-sm font-semibold shrink-0`}
+                          aria-hidden="true"
+                        >
+                          {member.init}
+                        </div>
+                        <div>
+                          <div className="font-headline text-base font-semibold text-light-on-surface">
+                            {member.role}
+                          </div>
+                          <div className="font-body text-xs text-light-on-surface-variant">
+                            {member.exp}
+                          </div>
+                        </div>
+                      </div>
+                      <TrustTooltip
+                        align="right"
+                        eyebrow="ALL-INCLUSIVE USD RATE"
+                        content={`${member.role} (${member.exp}): ${member.rate} covers full salary, benefits, hardware security, and Principal Architect review with zero hiring fees.`}
+                        className="cursor-help rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                       >
-                        {proj.metric}
-                      </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-light-secondary shrink-0 tabular-nums border-b border-dotted border-light-secondary/60">
+                          <span>{member.rate}</span>
+                          <Info className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
+                        </span>
+                      </TrustTooltip>
                     </div>
-                    <div className="p-6 flex flex-col gap-1.5">
-                      <span className="font-mono text-xs text-light-primary">{proj.region}</span>
-                      <h3 className="font-headline text-xl font-semibold text-light-on-surface">
-                        {proj.title}
-                      </h3>
-                      <p className="font-body text-sm leading-[22px] text-light-on-surface-variant">
-                        {proj.summary}
-                      </p>
-                    </div>
-                  </div>
 
-                  <div className="px-6 pb-6 flex flex-col gap-2.5 pt-3 border-t border-light-outline-variant">
-                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-light-primary">
-                      {proj.stack.map((tech, sIdx) => (
+                    <div className="flex flex-wrap gap-1.5 font-mono text-xs text-light-primary pt-2 border-t border-light-outline-variant/60">
+                      {member.stack.map((tech, idx) => (
                         <span key={tech} className="inline-flex items-center gap-1.5">
-                          {sIdx > 0 && (
+                          {idx > 0 && (
                             <span className="text-light-outline" aria-hidden="true">
                               ·
                             </span>
@@ -319,106 +266,170 @@ export default function SquadsProjectsSection() {
                         </span>
                       ))}
                     </div>
-
-                    <div className="flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleSelectProject(idx)}
-                        className="font-label text-xs font-semibold text-light-primary hover:underline whitespace-nowrap"
-                      >
-                        View Gallery &amp; Brief →
-                      </button>
-                      <a
-                        href={whatsappUrl(
-                          `Hi EliteInfotec, I want to build a platform similar to ${proj.title}.`
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-label text-xs font-semibold text-light-secondary hover:underline whitespace-nowrap"
-                      >
-                        Build Similar
-                      </a>
-                    </div>
                   </div>
-                </article>
-              );
-            })}
+                ))}
+              </motion.div>
+            </AnimatePresence>
           </div>
+        </div>
+      </section>
 
-          {/* Interactive Case Study Image Gallery & Brief Panel */}
-          <div className="bg-light-surface-container-low border border-light-outline-variant rounded-2xl p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            {/* Left: Interactive 3-Image Gallery */}
-            <div className="lg:col-span-6 flex flex-col gap-2.5">
-              <div className="relative aspect-video rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-                <SafeImage
-                  src={activeImagePair[0]}
-                  alt={`${activeProject.title} - ${activeImagePair[1]}`}
-                  fill
-                  className="object-cover"
-                />
-                <span className="absolute bottom-2.5 left-2.5 right-2.5 sm:right-auto max-w-fit truncate px-3 py-1 rounded bg-light-primary text-light-on-primary font-mono text-xs">
-                  {activeImagePair[1]}
+      {/* 9. Field-Wise Projects & Future Case Studies */}
+      <section
+        id="projects"
+        className="py-14 sm:py-20 border-b border-light-outline-variant bg-light-surface"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-9">
+          <Reveal className="flex flex-col gap-4">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div className="flex flex-col gap-1.5 max-w-2xl">
+                <span className="font-mono text-xs font-medium tracking-[0.5px] text-light-secondary uppercase">
+                  CLIENT PORTFOLIO · 8 INDUSTRIES · 24 CASE STUDIES
                 </span>
+                <h2 className="font-headline text-[26px] leading-[32px] sm:text-[36px] sm:leading-[44px] tracking-[-0.6px] font-semibold text-light-on-surface">
+                  Software Development Case Studies by Industry
+                </h2>
               </div>
+              <p className="font-body text-sm leading-[22px] text-light-on-surface-variant max-w-md">
+                Select an industry below to explore 3 delivered projects and open full system
+                architecture case studies.
+              </p>
+            </div>
 
-              <div className="grid grid-cols-3 gap-2.5">
-                {activeGallery.map(([imgUrl, caption], gIdx) => {
-                  const isSel = gIdx === galleryIdx;
+            <div className="flex items-center gap-2 p-1.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+              <button
+                type="button"
+                onClick={() => stepProjectField(-1)}
+                aria-label="Previous industry tab"
+                className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors shrink-0"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              </button>
+
+              <div
+                ref={tablistRef}
+                className="flex-1 flex flex-nowrap items-center gap-1.5 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                role="tablist"
+                aria-label="Project Industry Fields"
+              >
+                {PROJECT_FIELDS.map((field) => {
+                  const active = projectField === field.key;
                   return (
                     <button
-                      key={`${caption}-${gIdx}`}
+                      key={field.key}
+                      ref={(el) => {
+                        tabButtonRefs.current[field.key] = el;
+                      }}
                       type="button"
-                      onClick={() => setGalleryIdx(gIdx)}
-                      className={`relative rounded overflow-hidden aspect-video bg-light-surface-container-lowest transition-opacity ${
-                        isSel
-                          ? 'border-2 border-light-primary opacity-100'
-                          : 'border border-light-outline-variant opacity-75 hover:opacity-100'
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => handleFieldChange(field.key)}
+                      className={`relative min-h-[40px] px-3.5 py-1.5 rounded-lg font-body text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'text-light-on-primary'
+                          : 'text-light-on-surface-variant hover:text-light-on-surface'
                       }`}
                     >
-                      <SafeImage src={imgUrl} alt={caption} fill className="object-cover" />
+                      {active && (
+                        <TabHighlight
+                          layoutId="project-field-tab"
+                          className="absolute inset-0 rounded-lg bg-light-primary"
+                        />
+                      )}
+                      <span className="relative z-10">{field.label}</span>
                     </button>
                   );
                 })}
               </div>
-            </div>
 
-            {/* Right: Case Study Brief Details */}
-            <div className="lg:col-span-6 flex flex-col gap-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs text-light-secondary">
-                  {activeProject.briefTag}
-                </span>
-                <span className="font-mono text-xs text-light-primary">
-                  · FULL CASE STUDY READY
-                </span>
-              </div>
-              <h3 className="font-headline text-xl sm:text-2xl leading-[28px] sm:leading-[32px] font-semibold text-light-on-surface">
-                {activeProject.title} — Architecture &amp; Outcome
-              </h3>
-              <p className="font-body text-sm leading-[22px] text-light-on-surface-variant">
-                {activeProject.briefDetail}
-              </p>
-              <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3 sm:gap-4 pt-1">
-                <a
-                  href={whatsappUrl(
-                    `Hi EliteInfotec, please share the full case study and architecture for ${activeProject.title}.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary font-body text-sm font-semibold hover:opacity-95 transition-opacity whitespace-nowrap shrink-0"
-                >
-                  <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Request Full Case Study</span>
-                </a>
-                <a
-                  href="#discovery-form"
-                  className="min-h-[44px] inline-flex items-center font-label text-sm font-semibold text-light-secondary hover:underline whitespace-nowrap"
-                >
-                  Book Discovery Call →
-                </a>
-              </div>
+              <button
+                type="button"
+                onClick={() => stepProjectField(1)}
+                aria-label="Next industry tab"
+                className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors shrink-0"
+              >
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
             </div>
-          </div>
+          </Reveal>
+
+          {/* 3-Card Project Grid */}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={projectField}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+            >
+              {activeProjects.map((proj, idx) => (
+                  <article
+                    key={`${projectField}-${proj.slug}`}
+                    className={`group h-full bg-light-surface-container-lowest rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 border border-light-outline-variant hover:border-light-primary ${
+                      idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+                    }`}
+                  >
+                    <Link
+                      href={`/case-studies/${proj.slug}`}
+                      className="block flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    >
+                      <div className="relative aspect-[480/270] bg-light-primary overflow-hidden border-b border-light-outline-variant">
+                        <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                          <CaseStudySvgGraphic
+                            field={projectField}
+                            title={proj.title}
+                            region={proj.region}
+                            metric={proj.metric}
+                            stack={proj.stack}
+                            screenIndex={0}
+                          />
+                        </div>
+                      </div>
+                      <div className="p-6 flex flex-col gap-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs text-light-primary">{proj.region}</span>
+                          <span className="font-mono text-xs font-semibold text-light-secondary">
+                            {proj.metric}
+                          </span>
+                        </div>
+                        <h3 className="font-headline text-xl font-semibold text-light-on-surface group-hover:text-light-primary transition-colors">
+                          {proj.title}
+                        </h3>
+                        <p className="font-body text-sm leading-[22px] text-light-on-surface-variant">
+                          {proj.summary}
+                        </p>
+                      </div>
+                    </Link>
+
+                    <div className="px-6 pb-6 flex flex-col gap-2.5 pt-3 border-t border-light-outline-variant">
+                      <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-light-primary">
+                        {proj.stack.map((tech, sIdx) => (
+                          <span key={tech} className="inline-flex items-center gap-1.5">
+                            {sIdx > 0 && (
+                              <span className="text-light-outline" aria-hidden="true">
+                                ·
+                              </span>
+                            )}
+                            <span>{tech}</span>
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2">
+                        <Link
+                          href={`/case-studies/${proj.slug}`}
+                          className="inline-flex items-center gap-1 font-label text-xs font-semibold text-light-primary hover:underline whitespace-nowrap"
+                        >
+                          <span>Full Case Study</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
     </>

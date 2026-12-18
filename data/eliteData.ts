@@ -178,7 +178,7 @@ const reviewSeeds: Record<Exclude<ReviewRegion, 'all'>, Omit<ClientReview, 'regi
     {
       tag: 'UK · HEALTHTECH',
       quote:
-        'NHS-aligned data privacy, crisp accessibility compliance, and predictable weekly releases—they outperformed two London agencies we tried previously.',
+        'NHS-aligned data privacy, crisp accessibility compliance, and predictable weekly releases. They outperformed two London agencies we tried previously.',
       name: 'Charlotte Hughes',
       role: 'Founder · Manchester, UK',
     },
@@ -222,7 +222,7 @@ const reviewSeeds: Record<Exclude<ReviewRegion, 'all'>, Omit<ClientReview, 'regi
     {
       tag: 'UAE · RETAIL & ERP',
       quote:
-        'Same-day UAE VAT invoicing and inventory sync across 14 retail outlets—built, tested, and stabilized in just 8 weeks.',
+        'Same-day UAE VAT invoicing and inventory sync across 14 retail outlets, built, tested, and stabilized in just 8 weeks.',
       name: 'Nadia Al-Hashimi',
       role: 'COO · Abu Dhabi, UAE',
     },
@@ -294,7 +294,7 @@ const uaeCities = ['Dubai, UAE', 'Abu Dhabi, UAE', 'Sharjah, UAE'];
 
 const industries = [
   'SaaS Platform', 'FinTech Core', 'Healthcare Portal', 'Enterprise CRM',
-  'Cloud Migration', 'AI Workflow', 'Mobile Commerce', 'Logistics ERP',
+  'Cloud Migration', 'Data Pipelines', 'Mobile Commerce', 'Logistics ERP',
 ];
 const roles = [
   'CTO', 'VP Engineering', 'Founder & CEO', 'Head of Product',
@@ -304,7 +304,7 @@ const quotesPool = [
   'Their 48-hour kickoff model actually works. We had vetted senior engineers committing clean TypeScript into our GitHub repo by day three.',
   'Code quality and test coverage exceeded our internal benchmarks. Weekly sprint demos kept every stakeholder aligned without micromanagement.',
   'We cut our engineering burn by 58% while doubling release cadence. Their Principal Architect caught scaling bottlenecks before launch.',
-  'Zero communication friction—daily overlap standups, proactive Jira updates, and transparent velocity metrics every Friday.',
+  'Zero communication friction, with daily overlap standups, proactive Jira updates, and transparent velocity metrics every Friday.',
   'They rebuilt our legacy monolith into modular microservices without interrupting a single live customer transaction.',
   'From Figma design system tokens to production AWS deployment, EliteInfotec handled the full lifecycle with remarkable rigor.',
   'Our Series B technical due diligence praised the clean architecture, automated CI/CD pipelines, and comprehensive API documentation.',
@@ -791,7 +791,7 @@ export const SUN_PHASES = [
     shortDesc: 'Tested & ready to merge',
     team: 'MORNING HANDOFF · READY TO SHIP',
     title: 'Wake Up to Tested PRs & Live Staging Previews',
-    desc: 'Open Slack at the start of your workday to find clean, architect-reviewed pull requests, passing CI badges, and a concise Loom demo—ready to approve and ship to production.',
+    desc: 'Open Slack at the start of your workday to find clean, architect-reviewed pull requests, passing CI badges, and a concise Loom demo, ready to approve and ship to production.',
     bullets: [
       'Clean PRs waiting in GitHub',
       'Recorded Loom feature demos',
@@ -1024,6 +1024,7 @@ export type ProjectField =
   | 'legaltech';
 
 export interface ProjectCase {
+  slug: string;
   region: string;
   metric: string;
   img: string;
@@ -1049,6 +1050,7 @@ export const PROJECT_FIELDS: { key: ProjectField; label: string }[] = [
 export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
   fintech: [
     {
+      slug: 'settlement-ledger-engine',
       region: 'USA · FINTECH',
       metric: '-62% LATENCY',
       img: IMAGES.fintechDash,
@@ -1066,6 +1068,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: High webhook latency and retry failures during peak US settlement windows. Solution: 3-engineer pod rebuilt event queues in Node.js + PostgreSQL with idempotency keys, cutting latency by 62% in 6 weeks.',
     },
     {
+      slug: 'automated-underwriting-portal',
       region: 'UK · INSURTECH',
       metric: '18M → 12S',
       img: IMAGES.vesionUs,
@@ -1083,6 +1086,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Manual underwriting spreadsheets slowed broker quotes to 18 minutes. Solution: Event-driven Python scoring engine + React broker portal reduced quote issuance to 12 seconds with full audit trails.',
     },
     {
+      slug: 'multi-currency-wallet-kyc',
       region: 'UAE · PAYMENTS',
       metric: 'BIOMETRIC KYC',
       img: IMAGES.stellaSecurity,
@@ -1102,6 +1106,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
   ],
   healthcare: [
     {
+      slug: 'hipaa-patient-clinic-portal',
       region: 'USA · HEALTHTECH',
       metric: '5 WKS EARLY',
       img: IMAGES.healthcareApp,
@@ -1119,6 +1124,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Legacy clinic intake created 40% drop-offs and HIPAA compliance gaps. Solution: End-to-end encrypted Next.js portal with role-based access shipped 5 weeks ahead of schedule.',
     },
     {
+      slug: 'bilingual-telehealth-lab-sync',
       region: 'UAE · TELEMEDICINE',
       metric: 'EN / AR RTL',
       img: IMAGES.uiuxSystem,
@@ -1136,6 +1142,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Needed seamless bilingual RTL experience for doctors and patients. Solution: Custom Flutter RTL design system + FastAPI lab-sync engine live in 6 weeks with zero downtime.',
     },
     {
+      slug: 'nhs-aligned-triage-dashboard',
       region: 'UK · CLINICAL',
       metric: 'WCAG AA',
       img: IMAGES.vesionUs,
@@ -1155,6 +1162,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
   ],
   saas: [
     {
+      slug: 'multi-tenant-b2b-crm-suite',
       region: 'USA · ENTERPRISE',
       metric: '45K+ MAU',
       img: IMAGES.setdigitCrm,
@@ -1172,6 +1180,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         "Challenge: Monolithic MVP couldn't scale past 2,000 concurrent users. Solution: Modularized Python APIs and React workspaces, scaling smoothly to 45K+ monthly active users.",
     },
     {
+      slug: 'b2b-revenue-operations-hub',
       region: 'UK · WORKFLOW SAAS',
       metric: '70% FASTER',
       img: IMAGES.vesionUs,
@@ -1189,6 +1198,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Sales and finance teams relied on disconnected spreadsheets for renewals. Solution: Real-time Stripe + HubSpot sync cut renewal prep time by 70%.',
     },
     {
+      slug: 'industrial-predictive-maintenance',
       region: 'GERMANY · IOT SAAS',
       metric: '< 4S ALERTS',
       img: IMAGES.aiWorkflow,
@@ -1208,6 +1218,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
   ],
   logistics: [
     {
+      slug: 'real-time-inventory-sync-engine',
       region: 'USA · RETAIL POS',
       metric: '22 WAREHOUSES',
       img: IMAGES.logisticsFleet,
@@ -1225,6 +1236,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Overselling across 22 regional warehouses during peak retail events. Solution: Redis-backed event bus synchronized stock counts in real time across all POS terminals.',
     },
     {
+      slug: 'live-fleet-whatsapp-dispatch',
       region: 'UAE · FLEET',
       metric: '-48% TICKETS',
       img: IMAGES.vesionUs,
@@ -1242,6 +1254,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: High inbound support volume asking for delivery ETAs. Solution: Live GPS driver app + automated WhatsApp status webhooks cut support tickets nearly in half.',
     },
     {
+      slug: 'eu-customs-clearance-portal',
       region: 'GERMANY · FREIGHT',
       metric: 'GDPR READY',
       img: IMAGES.stellaSecurity,
@@ -1261,6 +1274,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
   ],
   ai: [
     {
+      slug: 'enterprise-document-pipeline-search',
       region: 'USA · DATA SYSTEMS',
       metric: '3.4X OUTPUT',
       img: IMAGES.aiWorkflow,
@@ -1278,6 +1292,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Support engineers spent 25+ minutes searching scattered legacy wikis. Solution: High-throughput indexing pipeline with source citations cut ticket resolution time by 64%.',
     },
     {
+      slug: 'ocr-financial-data-pipeline',
       region: 'UK · FINANCIAL DATA',
       metric: '99.1% ACCURACY',
       img: IMAGES.fintechDash,
@@ -1295,6 +1310,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Manual invoice entry caused 4-day month-end bottlenecks. Solution: Confidence-scored extraction pipeline automated 92% of invoices with instant ERP sync.',
     },
     {
+      slug: 'automated-telemetry-inspector',
       region: 'GERMANY · SENSOR STREAM',
       metric: '< 120MS',
       img: IMAGES.logisticsFleet,
@@ -1314,6 +1330,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
   ],
   proptech: [
     {
+      slug: 'dubai-portfolio-tenant-platform',
       region: 'UAE · PROPTECH',
       metric: '+34% BOOKINGS',
       img: IMAGES.uiuxSystem,
@@ -1331,6 +1348,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Fragmented spreadsheets managed 3,500+ luxury units across Dubai. Solution: Unified tenant mobile app + landlord portal lifted online lease conversions by 34%.',
     },
     {
+      slug: 'commercial-property-ops-suite',
       region: 'USA · REAL ESTATE',
       metric: '45K+ UNITS',
       img: IMAGES.setdigitCrm,
@@ -1348,6 +1366,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Regional property teams lacked real-time visibility into NOI and maintenance SLAs. Solution: Consolidated React + Python platform scaled to 45,000+ managed units.',
     },
     {
+      slug: 'esg-building-energy-dashboard',
       region: 'UK · SMART BUILDINGS',
       metric: '-22% ENERGY',
       img: IMAGES.aiWorkflow,
@@ -1367,6 +1386,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
   ],
   edtech: [
     {
+      slug: 'adaptive-k12-learning-platform',
       region: 'USA · EDTECH',
       metric: '80K CONCURRENT',
       img: IMAGES.vesionUs,
@@ -1384,6 +1404,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Morning exam logins crashed legacy servers at 10,000 concurrent users. Solution: Edge-cached Next.js + Redis architecture scaled cleanly to 80K concurrent sessions.',
     },
     {
+      slug: 'enterprise-compliance-training-lms',
       region: 'UK · CORPORATE LMS',
       metric: 'SCORM + SSO',
       img: IMAGES.setdigitCrm,
@@ -1401,17 +1422,18 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Enterprise clients required SAML SSO and automated audit-ready compliance certificates. Solution: Custom LMS shipped in 8 weeks with 99.98% uptime.',
     },
     {
+      slug: 'mobile-cohort-micro-learning-app',
       region: 'UAE · SKILL TECH',
       metric: '4.9★ APP STORE',
       img: IMAGES.healthcareApp,
       gallery: [
         [IMAGES.healthcareApp, '01 / 03 · Mobile Video Cohort App'],
         [IMAGES.uiuxSystem, '02 / 03 · Offline Lesson Downloads'],
-        [IMAGES.aiWorkflow, '03 / 03 · AI Study Tutor Chat'],
+        [IMAGES.aiWorkflow, '03 / 03 · Interactive Study & Mentor Chat'],
       ],
       title: 'Mobile Cohort & Micro-Learning App',
       summary:
-        'Built offline-first video lessons, live mentor cohorts, and AI quiz feedback in Flutter for iOS and Android.',
+        'Built offline-first video lessons, live mentor cohorts, and interactive quiz feedback in Flutter for iOS and Android.',
       stack: ['Flutter', 'Python', 'Firebase'],
       briefTag: 'CASE STUDY GALLERY · EDTECH #03',
       briefDetail:
@@ -1420,23 +1442,25 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
   ],
   legaltech: [
     {
+      slug: 'automated-contract-redlining-audit-hub',
       region: 'UK · LEGALTECH',
       metric: '70% FASTER',
       img: IMAGES.stellaSecurity,
       gallery: [
         [IMAGES.stellaSecurity, '01 / 03 · Encrypted Deal Room'],
-        [IMAGES.aiWorkflow, '02 / 03 · AI Clause Comparison'],
+        [IMAGES.aiWorkflow, '02 / 03 · Automated Clause Comparison'],
         [IMAGES.setdigitCrm, '03 / 03 · Audit & Sign-Off Trail'],
       ],
-      title: 'AI Contract Redlining & Audit Hub',
+      title: 'Automated Contract Redlining & Audit Hub',
       summary:
-        'Built automated clause-extraction workflows, versioned redlining, and immutable audit logs with strict UK-GDPR controls.',
-      stack: ['Next.js', 'LangChain', 'Postgres'],
+        'Built automated clause-diff workflows, versioned redlining, and immutable audit logs with strict UK-GDPR controls.',
+      stack: ['Next.js', 'Python', 'Postgres'],
       briefTag: 'CASE STUDY GALLERY · LEGALTECH #01',
       briefDetail:
-        'Challenge: Legal teams spent hours manually comparing redlined vendor contracts. Solution: RAG-powered clause comparison + immutable audit trail cut review time by 70%.',
+        'Challenge: Legal teams spent hours manually comparing redlined vendor contracts. Solution: Automated clause comparison and an immutable audit trail cut review time by 70%.',
     },
     {
+      slug: 'automated-soc2-evidence-platform',
       region: 'USA · COMPLIANCE',
       metric: 'SOC2 TYPE II',
       img: IMAGES.fintechDash,
@@ -1454,6 +1478,7 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
         'Challenge: Engineering leads lost 3 weeks per quarter gathering manual SOC2 screenshots. Solution: Automated API collectors cut audit prep from 3 weeks to 2 hours.',
     },
     {
+      slug: 'gdpr-data-subject-request-portal',
       region: 'GERMANY · PRIVACY',
       metric: 'GDPR DSAR',
       img: IMAGES.vesionUs,
@@ -1473,6 +1498,18 @@ export const PROJECTS_BY_FIELD: Record<ProjectField, ProjectCase[]> = {
   ],
 };
 
+export interface ProjectCaseWithField extends ProjectCase {
+  field: ProjectField;
+}
+
+export const ALL_PROJECT_CASES: ProjectCaseWithField[] = (
+  Object.entries(PROJECTS_BY_FIELD) as [ProjectField, ProjectCase[]][]
+).flatMap(([field, items]) => items.map((item) => ({ ...item, field })));
+
+export function getProjectCaseBySlug(slug: string): ProjectCaseWithField | undefined {
+  return ALL_PROJECT_CASES.find((item) => item.slug === slug);
+}
+
 export const LEGAL_CARDS = [
   {
     icon: 'copyright' as const,
@@ -1480,6 +1517,8 @@ export const LEGAL_CARDS = [
     highlight: false,
     title: '100% IP Ownership',
     desc: 'All source code, designs, and assets belong exclusively to your company under US copyright law.',
+    tooltip:
+      'Every pull request is pushed directly to your organization GitHub or GitLab repository under a Work-Made-for-Hire and IP Assignment clause governed by US law.',
   },
   {
     icon: 'gavel' as const,
@@ -1487,6 +1526,8 @@ export const LEGAL_CARDS = [
     highlight: false,
     title: 'US-Enforceable NDA',
     desc: 'Binding mutual non-disclosure agreements executed before reviewing any proprietary specs.',
+    tooltip:
+      'We execute a bilateral NDA enforceable in US jurisdictions within 2 business hours, before you share any architecture docs, Figma files, or repositories.',
   },
   {
     icon: 'shield' as const,
@@ -1494,6 +1535,8 @@ export const LEGAL_CARDS = [
     highlight: false,
     title: 'Data Security & Privacy',
     desc: 'Strict adherence to GDPR, CCPA, and SOC2-aligned workflows and role-based access controls.',
+    tooltip:
+      'Engineers work inside encrypted VPN tunnels with least-privilege IAM, MFA, zero local production data storage, and signed BAAs or DPAs when regulated.',
   },
   {
     icon: 'verified' as const,
@@ -1501,6 +1544,31 @@ export const LEGAL_CARDS = [
     highlight: true,
     title: '14-Day Risk-Free Trial',
     desc: 'If our squad does not meet your quality benchmarks during the first 14 days, you pay nothing.',
+    tooltip:
+      'Evaluate code quality, sprint velocity, and daily communication risk-free for 14 days. Swap any engineer at zero cost or walk away with zero invoice.',
+  },
+];
+
+export const PRICING_GUARANTEE_ITEMS = [
+  {
+    label: 'Zero HR or hiring fees',
+    tooltip:
+      'Your hourly rate is all-inclusive: no recruiting commissions, payroll taxes, benefits overhead, or hidden account management surcharges.',
+  },
+  {
+    label: '14-day risk-free trial',
+    tooltip:
+      'Test your dedicated engineer on live sprint tickets for 14 calendar days. If they do not meet your quality bar, you owe $0.',
+  },
+  {
+    label: '100% IP & code ownership',
+    tooltip:
+      'All source code, CI/CD pipelines, and design files live exclusively inside your own cloud accounts and repositories from commit one.',
+  },
+  {
+    label: 'Scale up or pause anytime',
+    tooltip:
+      'Add QA, UI/UX, or extra backend capacity at sprint boundaries or pause cleanly with 2 weeks notice and zero long-term lock-in.',
   },
 ];
 
@@ -1511,7 +1579,7 @@ export const FAQ_CATEGORIES: { key: FaqCategory; label: string }[] = [
   { key: 'hiring', label: 'Hiring & 48-Hr Onboarding' },
   { key: 'pricing', label: 'Pricing & Savings' },
   { key: 'legal', label: 'IP, NDA & Compliance' },
-  { key: 'tech', label: 'Tech Stack & AI' },
+  { key: 'tech', label: 'Tech Stack & Cloud' },
   { key: 'delivery', label: 'Timezones & Delivery' },
 ];
 
@@ -1593,7 +1661,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     cat: 'legal',
     catLabel: 'IP, NDA & COMPLIANCE',
     q: 'Can we sign a Mutual NDA before sharing our architecture or codebase?',
-    a: 'Yes. We execute a standard US, UK, or UAE-enforceable Mutual NDA within 2 business hours of your request—before you share any proprietary specs, Figma prototypes, or repository access.',
+    a: 'Yes. We execute a standard US, UK, or UAE-enforceable Mutual NDA within 2 business hours of your request before you share any proprietary specs, Figma prototypes, or repository access.',
     keywords: ['Mutual NDA', 'US IP Ownership', '48-Hour Onboarding'],
   },
   {

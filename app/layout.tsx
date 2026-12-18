@@ -1,26 +1,19 @@
 import type { Metadata } from 'next';
-import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Montserrat, Poppins } from 'next/font/google';
 import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
 import './globals.css';
 
-const outfit = Outfit({
+const montserrat = Montserrat({
   subsets: ['latin'],
   weight: ['500', '600', '700'],
-  variable: '--font-outfit',
+  variable: '--font-montserrat',
   display: 'swap',
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-jetbrains-mono',
+  variable: '--font-poppins',
   display: 'swap',
 });
 
@@ -63,7 +56,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Dedicated Software Engineers for US Teams ($15–$20/hr) | EliteInfotec',
     description:
-      'Custom software development, dedicated developers, and SaaS engineering for US founders and CTOs—with EST/PST overlap and 100% IP ownership.',
+      'Custom software development, dedicated developers, and SaaS engineering for US founders and CTOs, with EST/PST overlap and 100% IP ownership.',
     url: canonicalUrl,
     siteName: 'EliteInfotec US',
     locale: 'en_US',
@@ -73,7 +66,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Dedicated Software Engineers for US Teams ($15–$20/hr) | EliteInfotec',
     description:
-      'Custom software development, dedicated developers, and SaaS engineering for US founders and CTOs—with EST/PST overlap and 100% IP ownership.',
+      'Custom software development, dedicated developers, and SaaS engineering for US founders and CTOs, with EST/PST overlap and 100% IP ownership.',
   },
 };
 
@@ -99,7 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en-US"
       suppressHydrationWarning
-      className={`${outfit.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${montserrat.variable} ${poppins.variable}`}
     >
       <head>
         <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />

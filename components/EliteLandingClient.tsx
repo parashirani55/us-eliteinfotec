@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import SiteHeader from './SiteHeader';
 import HeroSection from './HeroSection';
 import ReviewsSection from './ReviewsSection';
@@ -22,39 +23,27 @@ export default function EliteLandingClient() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip">
-      <SiteHeader />
-      <main className="flex-1">
-        <HeroSection />
-        <div className="cv-auto">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col overflow-x-clip bg-light-surface">
+        <SiteHeader />
+        <main className="flex-1">
+          <HeroSection />
           <ReviewsSection onOpenDrawer={handleOpenDrawer} />
-        </div>
-        <div className="cv-auto">
           <CapabilitiesSection />
-        </div>
-        <div className="cv-auto">
           <SolutionsComparisonSection />
-        </div>
-        <div className="cv-auto">
           <FollowTheSunSection />
-        </div>
-        <div className="cv-auto">
           <PricingCalculatorSection />
-        </div>
-        <div className="cv-auto">
           <SquadsProjectsSection />
-        </div>
-        <div className="cv-auto">
           <TrustAndFormSection />
-        </div>
-      </main>
-      <FaqAndFooterSection
-        drawerOpen={drawerOpen}
-        drawerTopic={drawerTopic}
-        onOpenDrawer={handleOpenDrawer}
-        onCloseDrawer={() => setDrawerOpen(false)}
-        onSelectDrawerTopic={(topic) => setDrawerTopic(topic)}
-      />
-    </div>
+        </main>
+        <FaqAndFooterSection
+          drawerOpen={drawerOpen}
+          drawerTopic={drawerTopic}
+          onOpenDrawer={handleOpenDrawer}
+          onCloseDrawer={() => setDrawerOpen(false)}
+          onSelectDrawerTopic={(topic) => setDrawerTopic(topic)}
+        />
+      </div>
+    </MotionConfig>
   );
 }

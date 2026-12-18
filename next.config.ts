@@ -15,9 +15,13 @@ export default function nextConfig(phase: string): NextConfig {
     },
     experimental: {
       optimizePackageImports: ['lucide-react', 'motion'],
+      webpackBuildWorker: true,
+      parallelServerCompiles: true,
+      parallelServerBuildTraces: true,
     },
     // Allow access to remote image placeholder.
     images: {
+      unoptimized: true,
       formats: ['image/avif', 'image/webp'],
       minimumCacheTTL: 86400,
       remotePatterns: [
@@ -63,6 +67,21 @@ export default function nextConfig(phase: string): NextConfig {
       return baseHeaders;
     },
     output: 'standalone',
+    outputFileTracingExcludes: {
+      '*': [
+        '.next-dev/**',
+        'design/**',
+        'src/**',
+        'node_modules/wrangler/**',
+        'node_modules/firebase-tools/**',
+        'node_modules/@opennextjs/**',
+        'node_modules/@cloudflare/**',
+        'node_modules/miniflare/**',
+        'node_modules/eslint/**',
+        'node_modules/typescript/**',
+        'node_modules/@img/**',
+      ],
+    },
     transpilePackages: ['motion'],
     webpack: (config, {dev, isServer}) => {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

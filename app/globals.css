@@ -37,12 +37,13 @@
   --color-light-inverse-on-surface: #F2F0F4;
   --color-light-inverse-primary: #B2C7F4;
 
-  --font-display: var(--font-outfit), sans-serif;
-  --font-headline: var(--font-outfit), sans-serif;
-  --font-title: var(--font-jakarta), sans-serif;
-  --font-body: var(--font-jakarta), sans-serif;
-  --font-label: var(--font-jakarta), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-display: var(--font-montserrat), sans-serif;
+  --font-headline: var(--font-montserrat), sans-serif;
+  --font-title: var(--font-poppins), sans-serif;
+  --font-body: var(--font-poppins), sans-serif;
+  --font-label: var(--font-poppins), sans-serif;
+  --font-mono: var(--font-poppins), sans-serif;
 
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
@@ -73,6 +74,20 @@ html {
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 640px;
+}
+
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(14, 38, 74, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 38, 74, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bg-arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(127, 245, 244, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(127, 245, 244, 0.065) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 @media (prefers-reduced-motion: reduce) {
