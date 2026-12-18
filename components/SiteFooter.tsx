@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { ArrowUpRight, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 import { ALL_PROJECT_CASES, IMAGES, whatsappUrl } from '@/data/eliteData';
 import { BLOG_POSTS } from '@/data/blogPosts';
+import { HIRE_ROLES } from '@/data/hireRoles';
+import { SOLUTIONS_PAGES } from '@/data/solutionsData';
 import SafeImage from './SafeImage';
 
 interface FooterLinkItem {
@@ -33,12 +35,14 @@ const FOOTER_COLUMNS: {
     index: '02',
     heading: 'Hire Talent & Industries',
     links: [
+      { href: '/hire', label: 'All 20 Developer Stacks' },
       { href: '/dedicated-developers-us', label: 'Hire Dedicated Developers US' },
       { href: '/it-staff-augmentation-us', label: 'IT Staff Augmentation US' },
       { href: '/dedicated-engineering-squads-us', label: 'Dedicated Engineering Squads' },
       { href: '/react-node-developers-us', label: 'React & Node.js Developers' },
       { href: '/python-developers-us', label: 'Python & Data Developers' },
       { href: '/flutter-mobile-developers-us', label: 'Flutter Mobile Developers' },
+      { href: '/solutions', label: 'All 20 US Cities & Industries' },
       { href: '/fintech-software-development-us', label: 'FinTech Software US' },
       { href: '/healthtech-software-development-us', label: 'HealthTech Software US' },
     ],
@@ -304,6 +308,55 @@ export default function SiteFooter() {
                     <span className="font-mono text-[11px] text-light-on-surface-variant tabular-nums">
                       {item.region} · {item.metric}
                     </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        {/* US Tech Roles & Regional Solutions Crawl Directory */}
+        <div className="pt-7 border-t border-light-outline-variant grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <nav aria-label="Dedicated Tech Stacks Directory" className="flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs text-light-secondary uppercase tracking-[0.4px] tabular-nums">
+                HIRE BY SPECIALIZED STACK ({HIRE_ROLES.length})
+              </span>
+              <Link href="/hire" className="font-mono text-xs text-light-primary hover:underline">
+                View All Stacks →
+              </Link>
+            </div>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-body text-xs text-light-on-surface-variant">
+              {HIRE_ROLES.map((role) => (
+                <li key={role.slug}>
+                  <Link
+                    href={`/hire/${role.slug}`}
+                    className="hover:text-light-primary hover:underline transition-colors"
+                  >
+                    {role.shortLabel}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="US Cities & Industries Directory" className="flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs text-light-secondary uppercase tracking-[0.4px] tabular-nums">
+                US TECH HUBS &amp; INDUSTRIES ({SOLUTIONS_PAGES.length})
+              </span>
+              <Link href="/solutions" className="font-mono text-xs text-light-primary hover:underline">
+                View All Solutions →
+              </Link>
+            </div>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-body text-xs text-light-on-surface-variant">
+              {SOLUTIONS_PAGES.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/solutions/${item.slug}`}
+                    className="hover:text-light-primary hover:underline transition-colors"
+                  >
+                    {item.shortLabel}
                   </Link>
                 </li>
               ))}

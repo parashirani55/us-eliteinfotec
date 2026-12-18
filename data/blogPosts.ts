@@ -212,6 +212,289 @@ export const BLOG_POSTS: BlogPost[] = [
     ctaSubtitle:
       'Partner with senior developers trained on SOC2, HIPAA, and GDPR-aligned delivery workflows.',
   },
+  {
+    slug: 'nextjs-app-router-enterprise-saas-migration-guide',
+    category: 'FRONTEND ARCHITECTURE',
+    title: 'Migrating Enterprise SaaS Dashboards to Next.js App Router Without Downtime',
+    metaTitle: 'Next.js App Router Migration Guide for US SaaS | EliteInfotec US',
+    description:
+      'Practical strangler-pattern blueprint for migrating large React SPAs and Pages Router platforms to Next.js App Router cleanly.',
+    date: 'November 12, 2026',
+    readTime: '9 min read',
+    excerpt:
+      'How US engineering leads shrink JavaScript bundles by 45% and ship faster Core Web Vitals via incremental App Router migrations.',
+    intro:
+      'Rewriting an active multi-tenant SaaS application all at once stalls feature delivery for months. An incremental route-by-route migration preserves velocity while cutting bundle size.',
+    sections: [
+      {
+        heading: 'Sequencing the Strangler Migration Safely',
+        bullets: [
+          'Coexist Pages & App Directories: Convert high-traffic public marketing and SEO routes first before touching complex authenticated tables.',
+          'Isolate Client Interactivity Leaves: Keep data fetching in React Server Components and push useState leaves to minimal interactive islands.',
+          'Protect Auth & Cookie Boundaries: Unify session verification in server helpers so legacy and App Router views share login state.',
+        ],
+      },
+      {
+        heading: 'Measurable Production Gains',
+        paragraphs: [
+          'Across US B2B SaaS refactors, shifting heavy markdown, analytics queries, and layout shells onto the server routinely trims First Load JS by 35–50% while boosting Largest Contentful Paint scores.',
+        ],
+      },
+    ],
+    ctaTitle: 'Planning a React or Next.js modernization sprint?',
+    ctaSubtitle:
+      'Pair with senior Next.js engineers who can migrate routes incrementally alongside active feature sprints.',
+  },
+  {
+    slug: 'hipaa-compliant-cloud-architecture-aws-healthtech',
+    category: 'HEALTHTECH SECURITY',
+    title: 'HIPAA-Ready Cloud Architecture Blueprint on AWS for US HealthTech Teams',
+    metaTitle: 'HIPAA Cloud Architecture Blueprint on AWS | EliteInfotec US',
+    description:
+      'Essential AWS VPC isolation, KMS encryption, BAA service selection, and immutable audit logging for US HealthTech software teams.',
+    date: 'November 8, 2026',
+    readTime: '11 min read',
+    excerpt:
+      'Technical controls required across VPC networking, RDS encryption, and mobile clients when building HIPAA-aligned patient applications.',
+    intro:
+      'Signing a cloud Business Associate Agreement (BAA) is only step one of HIPAA readiness. Engineering teams must enforce strict technical safeguards across every compute and storage layer.',
+    sections: [
+      {
+        heading: 'Non-Negotiable Infrastructure Safeguards',
+        bullets: [
+          'Private Subnet Database Isolation: Never expose RDS PostgreSQL or Redis endpoints to public internet routes; enforce TLS 1.3 internally.',
+          'Customer-Managed KMS Keys: Encrypt S3 patient uploads, RDS volumes, and CloudWatch backups with scoped key rotation policies.',
+          'PHI-Free Observability Logs: Strip names, SSNs, and medical record numbers cleanly before emitting telemetry to Datadog or Sentry.',
+        ],
+      },
+      {
+        heading: 'Synthetic Development Datasets',
+        paragraphs: [
+          'Dedicated developers must always build and test against anonymized synthetic records—never production patient dumps on local laptops.',
+        ],
+      },
+    ],
+    ctaTitle: 'Building a HIPAA-aligned patient portal or telehealth app?',
+    ctaSubtitle:
+      'Work with senior engineers experienced in encrypted AWS architectures and HL7 FHIR integrations.',
+  },
+  {
+    slug: 'postgresql-multi-tenant-rls-saas-isolation',
+    category: 'DATABASE ENGINEERING',
+    title: 'Bulletproof SaaS Tenant Isolation Using PostgreSQL Row-Level Security',
+    metaTitle: 'PostgreSQL Row-Level Security for Multi-Tenant SaaS | EliteInfotec US',
+    description:
+      'How to enforce database-level tenant isolation with PostgreSQL RLS policies, composite indexing, and safe connection pooling.',
+    date: 'November 4, 2026',
+    readTime: '8 min read',
+    excerpt:
+      'Prevent cross-tenant data leaks structurally at the PostgreSQL layer instead of relying solely on application WHERE clauses.',
+    intro:
+      'One forgotten WHERE organization_id filter in an application endpoint can trigger a catastrophic enterprise breach. PostgreSQL Row-Level Security moves tenant enforcement straight into the database engine.',
+    sections: [
+      {
+        heading: 'Production RLS Implementation Rules',
+        bullets: [
+          'Transaction-Scoped Session Context: Set app.current_tenant_id via SET LOCAL inside every transaction so pooled PgBouncer connections never leak state.',
+          'Lead Indexes with tenant_id: Structure composite indexes as (tenant_id, created_at) to preserve sub-10ms queries under RLS predicates.',
+          'Separate Migration & Runtime Roles: Ensure the web API connects as a non-superuser role subject strictly to RLS policies.',
+        ],
+      },
+    ],
+    ctaTitle: 'Need a PostgreSQL architecture or performance audit?',
+    ctaSubtitle:
+      'Engage our senior database architects for zero-downtime query tuning and multi-tenant hardening.',
+  },
+  {
+    slug: 'playwright-ci-cd-zero-flaky-e2e-testing-pipeline',
+    category: 'QA AUTOMATION',
+    title: 'Eliminating Flaky Tests: Fast Parallel Playwright Pipelines in GitHub Actions',
+    metaTitle: 'Zero-Flaky Playwright CI/CD Pipeline Guide | EliteInfotec US',
+    description:
+      'Proven techniques for parallelizing Playwright end-to-end suites, isolating test fixtures, and cutting CI feedback loops under 5 minutes.',
+    date: 'October 29, 2026',
+    readTime: '7 min read',
+    excerpt:
+      'Turn slow, ignored browser tests into a fast deterministic quality gate running on every pull request.',
+    intro:
+      'When E2E suites take 35 minutes and fail randomly on race conditions, engineers stop trusting them. Proper isolation and CI sharding turn Playwright into an instant merge gate.',
+    sections: [
+      {
+        heading: 'Four Fixes for Instant Test Stability',
+        bullets: [
+          'API-Seeded User Fixtures: Authenticate via fast backend tokens in storageState instead of clicking login forms repeatedly.',
+          'Web-First Locators Only: Target accessible roles and labels rather than brittle CSS chains or arbitrary timeout waits.',
+          '4-Way GitHub Matrix Sharding: Split regression suites cleanly across parallel CI runners with trace-on-first-retry diagnostics.',
+        ],
+      },
+    ],
+    ctaTitle: 'Want automated Playwright coverage across core user flows?',
+    ctaSubtitle:
+      'Onboard a dedicated SDET engineer at $15–$18/hr USD to eliminate manual QA regression bottlenecks.',
+  },
+  {
+    slug: 'flutter-vs-react-native-us-enterprise-mobile-roi',
+    category: 'MOBILE ENGINEERING',
+    title: 'Flutter vs. React Native in 2026: Total Cost of Ownership for US Startups',
+    metaTitle: 'Flutter vs. React Native ROI Comparison US Startups | EliteInfotec',
+    description:
+      'Objective architecture and hiring comparison between Flutter and React Native for US consumer mobile and B2B field apps.',
+    date: 'October 24, 2026',
+    readTime: '8 min read',
+    excerpt:
+      'How to pick between Flutter Impeller and React Native New Architecture based on team skills, offline needs, and UI complexity.',
+    intro:
+      'Both Flutter and React Native ship true native-speed iOS and Android applications from a unified codebase. Making the right choice hinges on your existing web stack and UX differentiation.',
+    sections: [
+      {
+        heading: 'Decision Framework for CTOs',
+        bullets: [
+          'Choose React Native When You Share TypeScript Web Logic: Ideal when your React web team wants unified Zod schemas, API hooks, and OTA JS hotfixes.',
+          'Choose Flutter When Visual Brand Parity & Custom Graphics Matter: Impeller rendering delivers consistent 60–120fps animations identically across Android OEMs.',
+          'Verify Offline & Native Hardware Bridges Early: Confirm biometric auth, BLE scanners, and SQLite sync work cleanly before committing scope.',
+        ],
+      },
+    ],
+    ctaTitle: 'Launching a cross-platform iOS & Android app?',
+    ctaSubtitle:
+      'Speak with our senior Flutter and React Native leads to scope timeline and squad composition.',
+  },
+  {
+    slug: 'finops-aws-cloud-cost-optimization-saas-startups',
+    category: 'CLOUD & DEVOPS',
+    title: 'Cutting Monthly AWS Infrastructure Spend by 35% Without Sacrificing Uptime',
+    metaTitle: 'AWS FinOps Cost Optimization Playbook for US SaaS | EliteInfotec',
+    description:
+      'Actionable FinOps checklist covering NAT gateway routing, Graviton compute, RDS right-sizing, and S3 lifecycle policies.',
+    date: 'October 19, 2026',
+    readTime: '7 min read',
+    excerpt:
+      'Where early-stage and Series A SaaS startups quietly overpay AWS—and how Terraform right-sizing fixes it within two sprints.',
+    intro:
+      'Cloud bills frequently balloon faster than ARR when staging environments run 24/7 and oversized instances sit at 8% CPU utilization. Smart FinOps recovers runway immediately.',
+    sections: [
+      {
+        heading: 'Highest-ROI AWS Cost Remediations',
+        bullets: [
+          'Eliminate Cross-AZ & NAT Gateway Surcharges: Route S3 and DynamoDB traffic through free VPC Gateway Endpoints.',
+          'Migrate ECS/RDS Compute to ARM64 Graviton: Gain 20% better price-performance simply by switching instance families.',
+          'Auto-Hibernate Non-Production Clusters: Shut down preview and staging databases outside US business hours.',
+        ],
+      },
+    ],
+    ctaTitle: 'Is cloud spend eating into your gross margins?',
+    ctaSubtitle:
+      'Bring in a senior AWS DevOps engineer for a 2-week Terraform and FinOps remediation sprint.',
+  },
+  {
+    slug: 'python-fastapi-ai-rag-pipelines-production-guide',
+    category: 'APPLIED AI SYSTEMS',
+    title: 'Building Production RAG Pipelines with FastAPI, pgvector & Automated Evals',
+    metaTitle: 'Production AI RAG Architecture with FastAPI & pgvector | EliteInfotec',
+    description:
+      'How US SaaS engineering teams ship hallucination-resistant RAG search, tenant ACL filtering, and offline evaluation suites.',
+    date: 'October 14, 2026',
+    readTime: '10 min read',
+    excerpt:
+      'Moving beyond fragile notebook prototypes into permission-aware enterprise knowledge search with measurable accuracy.',
+    intro:
+      'Enterprise buyers love AI workflows that cite exact source documents and never leak another tenant’s files. Reliability requires disciplined data chunking, hybrid retrieval, and continuous evals.',
+    sections: [
+      {
+        heading: 'Core Pillars of Enterprise RAG',
+        bullets: [
+          'Hybrid BM25 + Vector Reranking: Combine exact SKU/clause keyword matches with dense semantic embeddings.',
+          'Pre-Retrieval ACL Enforcement: Filter pgvector queries by tenant_id and user role before rows enter context windows.',
+          'Automated Golden-Set Evals: Run precision, groundedness, and latency checks cleanly in CI whenever prompts change.',
+        ],
+      },
+    ],
+    ctaTitle: 'Ready to productize internal AI search or OCR workflows?',
+    ctaSubtitle:
+      'Hire vetted Python AI engineers who integrate cleanly with your existing Postgres and React stack.',
+  },
+  {
+    slug: 'zero-trust-api-gateway-fintech-pci-dss-readiness',
+    category: 'FINTECH ENGINEERING',
+    title: 'Designing Idempotent Payment Ledgers & Zero-Trust APIs for US FinTech',
+    metaTitle: 'Idempotent Payment Ledgers & FinTech API Security | EliteInfotec',
+    description:
+      'Engineering patterns for double-entry accounting schemas, webhook signature validation, and strict idempotency keys in US FinTech apps.',
+    date: 'October 9, 2026',
+    readTime: '9 min read',
+    excerpt:
+      'Why floating-point balances and unguarded payment callbacks fail FinTech audits—and how append-only ledgers prevent drift.',
+    intro:
+      'In financial software, retrying a timed-out HTTP request must never credit or debit an account twice. Clean double-entry schemas and deterministic idempotency keys protect customer funds.',
+    sections: [
+      {
+        heading: 'FinTech Backend Rules We Enforce',
+        bullets: [
+          'Integer Minor Units & Append-Only Entries: Never mutate a balance column directly; derive balances from immutable ledger journal rows.',
+          'Cryptographic Webhook Verification: Validate HMAC signatures, timestamp windows, and unique event IDs before queueing updates.',
+          'Automated Nightly Reconciliation: Diff internal ledger totals automatically against Stripe, Plaid, or ACH bank settlement files.',
+        ],
+      },
+    ],
+    ctaTitle: 'Scaling a FinTech wallet, lending, or settlement engine?',
+    ctaSubtitle:
+      'Work with senior engineers battle-tested on US payment processing and audit-ready financial ledgers.',
+  },
+  {
+    slug: 'design-tokens-wcag-aa-enterprise-ui-systems',
+    category: 'UI/UX SYSTEMS',
+    title: 'Connecting Figma Variables to Tailwind CSS for Zero-Drift SaaS UI Systems',
+    metaTitle: 'Figma Design Tokens & WCAG AA Tailwind Systems | EliteInfotec',
+    description:
+      'How tokenized Figma component kits accelerate frontend sprint velocity, guarantee WCAG AA contrast, and eliminate UI inconsistencies.',
+    date: 'October 4, 2026',
+    readTime: '6 min read',
+    excerpt:
+      'Replace one-off hex codes and mismatched paddings with a unified token contract shared by product designers and React engineers.',
+    intro:
+      'When designers tweak colors ad hoc and developers eyeball spacing in CSS, product polish decays quickly. Shared semantic tokens keep multi-squad SaaS interfaces cohesive.',
+    sections: [
+      {
+        heading: 'Practical Design-to-Code Parity',
+        bullets: [
+          'Semantic Naming Over Raw Palette Names: Map surface, border, primary, and muted-text tokens consistently in both Figma and CSS.',
+          'Document Every Interactive State: Deliver hover, focus-visible rings, disabled, loading, empty, and error states upfront.',
+          'Automated Contrast & Keyboard Checks: Enforce 4.5:1 text contrast across every card, table, and status badge.',
+        ],
+      },
+    ],
+    ctaTitle: 'Want to elevate SaaS onboarding and product UI clarity?',
+    ctaSubtitle:
+      'Embed a senior Figma product designer directly alongside your React/Next.js sprint team.',
+  },
+  {
+    slug: 'technical-due-diligence-checklist-series-a-us-startups',
+    category: 'STARTUP LEADERSHIP',
+    title: 'Passing Series A & Enterprise Technical Due Diligence Without Surprises',
+    metaTitle: 'Series A Technical Due Diligence Checklist | EliteInfotec US',
+    description:
+      'What institutional US investors and enterprise procurement teams audit in your GitHub history, IP chain-of-title, CI/CD, and cloud posture.',
+    date: 'September 28, 2026',
+    readTime: '8 min read',
+    excerpt:
+      'Eliminate chain-of-title gaps, open-source license risks, and missing test coverage well before term-sheet diligence begins.',
+    intro:
+      'Smart technical diligence takes days when your legal IP assignment, dependency licensing, and automated test pipelines are organized—or weeks of valuation friction when they are not.',
+    sections: [
+      {
+        heading: 'Four Artifacts Diligence Auditors Request Day One',
+        bullets: [
+          'Clean IP & Contractor Assignment Chain: Every contributor must hold signed Work-Made-for-Hire agreements linked directly to commits.',
+          'Automated Dependency & License SBOMs: Confirm zero restrictive GPL leaks or critical unpatched CVEs in production containers.',
+          'Reproducible Infrastructure & Runbooks: Prove databases, secrets, and disaster recovery snapshots are scripted rather than tribal knowledge.',
+          'Predictable Release Telemetry: Show automated PR checks, code review trails, and uptime monitoring across production environments.',
+        ],
+      },
+    ],
+    ctaTitle: 'Preparing for fundraising or enterprise procurement review?',
+    ctaSubtitle:
+      'Partner with Principal-Architect-led US squads backed by clean Mutual NDA and IP assignment contracts.',
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '@/data/blogPosts';
 import { ALL_PROJECT_CASES } from '@/data/eliteData';
+import { HIRE_ROLES } from '@/data/hireRoles';
+import { SOLUTIONS_PAGES } from '@/data/solutionsData';
 import { resolveUsSiteOrigin } from '@/lib/site';
 
 export const revalidate = 3600;
@@ -13,6 +15,8 @@ const HIGH_PRIORITY_PATHS = new Set([
   '/about',
   '/case-studies',
   '/contact',
+  '/hire',
+  '/solutions',
   '/dedicated-developers-us',
   '/custom-software-development-us',
   '/saas-development-agency-us',
@@ -37,6 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services',
     '/case-studies',
     '/blog',
+    '/hire',
+    '/solutions',
     '/dedicated-developers-us',
     '/custom-software-development-us',
     '/saas-development-agency-us',
@@ -79,6 +85,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
+  const hireEntries: MetadataRoute.Sitemap = HIRE_ROLES.map((role) => ({
+    url: `${siteUrl}/hire/${role.slug}`,
+    lastModified: SITE_LAST_MODIFIED,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  const solutionEntries: MetadataRoute.Sitemap = SOLUTIONS_PAGES.map((sol) => ({
+    url: `${siteUrl}/solutions/${sol.slug}`,
+    lastModified: SITE_LAST_MODIFIED,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
   const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => {
     const parsed = new Date(post.date);
     const lastModified = Number.isNaN(parsed.getTime()) ? SITE_LAST_MODIFIED : parsed;
@@ -97,5 +117,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticEntries, ...blogEntries, ...caseStudyEntries];
+  return [
+    ...staticEntries,
+    ...hireEntries,
+    ...solutionEntries,
+    ...blogEntries,
+    ...caseStudyEntries,
+  ];
 }
