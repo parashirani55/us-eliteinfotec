@@ -211,42 +211,122 @@ export default async function CaseStudyDetailPage({
 
           {/* Deep Challenge / Architecture / Outcome Breakdown */}
           <section className="py-12 sm:py-16 border-b border-light-outline-variant bg-light-surface-container-low">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-              <div className="p-6 sm:p-7 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-3">
-                <span className="font-mono text-xs text-light-secondary uppercase tracking-[0.5px]">
-                  01 / THE CHALLENGE
-                </span>
-                <h3 className="font-headline text-xl font-semibold">Engineering Bottleneck</h3>
-                <p className="font-body text-sm leading-relaxed text-light-on-surface-variant">
-                  {challenge}
-                </p>
-              </div>
-
-              <div className="p-6 sm:p-7 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-3">
-                <span className="font-mono text-xs text-light-secondary uppercase tracking-[0.5px]">
-                  02 / ARCHITECTURE DELIVERED
-                </span>
-                <h3 className="font-headline text-xl font-semibold">Senior Pod Implementation</h3>
-                <p className="font-body text-sm leading-relaxed text-light-on-surface-variant">
-                  {solution}
-                </p>
-              </div>
-
-              <div className="p-6 sm:p-7 rounded-2xl bg-light-primary text-light-on-primary border border-light-primary-container flex flex-col justify-between gap-4">
-                <div className="flex flex-col gap-3">
-                  <span className="font-mono text-xs text-light-secondary-container uppercase tracking-[0.5px]">
-                    03 / MEASURED OUTCOME
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                <div className="p-6 sm:p-7 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-3">
+                  <span className="font-mono text-xs text-light-secondary uppercase tracking-[0.5px]">
+                    01 / THE CHALLENGE
                   </span>
-                  <h3 className="font-headline text-xl font-semibold text-light-on-primary">
-                    {project.metric} Verified Result
-                  </h3>
-                  <p className="font-body text-sm leading-relaxed text-light-on-primary/85">
-                    {project.summary}
+                  <h3 className="font-headline text-xl font-semibold">Engineering Bottleneck</h3>
+                  <p className="font-body text-sm leading-relaxed text-light-on-surface-variant">
+                    {challenge}
                   </p>
                 </div>
-                <div className="pt-3 border-t border-light-primary-container flex items-center gap-2 font-mono text-xs text-light-secondary-container">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>14-DAY RISK-FREE TRIAL · ZERO DOWNTIME CUTOVER</span>
+
+                <div className="p-6 sm:p-7 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-3">
+                  <span className="font-mono text-xs text-light-secondary uppercase tracking-[0.5px]">
+                    02 / ARCHITECTURE DELIVERED
+                  </span>
+                  <h3 className="font-headline text-xl font-semibold">Senior Pod Implementation</h3>
+                  <p className="font-body text-sm leading-relaxed text-light-on-surface-variant">
+                    {solution}
+                  </p>
+                </div>
+
+                <div className="p-6 sm:p-7 rounded-2xl bg-light-primary text-light-on-primary border border-light-primary-container flex flex-col justify-between gap-4">
+                  <div className="flex flex-col gap-3">
+                    <span className="font-mono text-xs text-light-secondary-container uppercase tracking-[0.5px]">
+                      03 / MEASURED OUTCOME
+                    </span>
+                    <h3 className="font-headline text-xl font-semibold text-light-on-primary">
+                      {project.metric} Verified Result
+                    </h3>
+                    <p className="font-body text-sm leading-relaxed text-light-on-primary/85">
+                      {project.summary}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-light-primary-container flex items-center gap-2 font-mono text-xs text-light-secondary-container">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>14-DAY RISK-FREE TRIAL · ZERO DOWNTIME CUTOVER</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Redesigned Comprehensive Technical Blueprint */}
+              <div className="p-8 sm:p-12 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-10 w-full">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-light-outline-variant">
+                  <div className="flex flex-col gap-3">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs text-light-secondary font-bold uppercase tracking-wider">
+                      <span className="w-2 h-2 rounded-full bg-light-secondary animate-pulse" />
+                      COMPREHENSIVE TECHNICAL BLUEPRINT &amp; ARCHITECTURE
+                    </span>
+                    <h2 className="font-headline text-3xl font-semibold text-light-on-surface">
+                      System Topology &amp; Execution Methodology
+                    </h2>
+                    <p className="font-body text-base text-light-on-surface-variant max-w-2xl">
+                      Executing <strong className="text-light-on-surface">{project.title}</strong> required strict adherence to enterprise scale, security isolation, and sub-second SLAs.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 font-mono text-xs px-3 py-1.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-primary shrink-0">
+                    <span>STACK:</span>
+                    <span className="font-semibold">{project.stack.join(' · ')}</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                  <div className="p-6 rounded-2xl bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-4">
+                    <div className="flex flex-col gap-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs text-light-secondary font-bold">PHASE 01</span>
+                        <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-light-primary/10 text-light-primary font-semibold">Discovery</span>
+                      </div>
+                      <h3 className="font-headline text-xl font-semibold text-light-on-surface">
+                        API Contracts &amp; Data Schema
+                      </h3>
+                      <p className="font-body text-sm text-light-on-surface-variant leading-relaxed">
+                        Principal Architect established rigorous TypeScript contracts, OpenAPI specifications, and Zod validation boundaries before writing code across {project.stack.join(', ')}.
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-light-outline-variant font-mono text-xs text-light-primary">
+                      ✓ Zero Runtime Drift
+                    </div>
+                  </div>
+
+                  <div className="p-6 rounded-2xl bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-4">
+                    <div className="flex flex-col gap-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs text-light-secondary font-bold">PHASE 02</span>
+                        <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-light-primary/10 text-light-primary font-semibold">Execution</span>
+                      </div>
+                      <h3 className="font-headline text-xl font-semibold text-light-on-surface">
+                        Modular Sprints &amp; Concurrency
+                      </h3>
+                      <p className="font-body text-sm text-light-on-surface-variant leading-relaxed">
+                        Engineered through test-driven sprints. High-concurrency bottlenecks were isolated behind asynchronous event queues with exponential backoff retries and connection pooling.
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-light-outline-variant font-mono text-xs text-light-primary">
+                      ✓ Sub-Second Response SLAs
+                    </div>
+                  </div>
+
+                  <div className="p-6 rounded-2xl bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-4">
+                    <div className="flex flex-col gap-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs text-light-secondary font-bold">PHASE 03</span>
+                        <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-light-primary/10 text-light-primary font-semibold">Release</span>
+                      </div>
+                      <h3 className="font-headline text-xl font-semibold text-light-on-surface">
+                        Automated Gates &amp; Cutover
+                      </h3>
+                      <p className="font-body text-sm text-light-on-surface-variant leading-relaxed">
+                        Every commit verified via GitHub Actions running parallel Playwright suites and security scans. Blue/green deployment achieved {project.metric} with zero downtime.
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-light-outline-variant font-mono text-xs text-light-primary">
+                      ✓ {project.metric} Verified
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

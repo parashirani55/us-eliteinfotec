@@ -233,35 +233,48 @@ export default async function HireRoleDetailPage({
               </div>
             </div>
 
-            <div className="flex flex-col gap-5">
-              <h2 className="font-headline text-2xl font-semibold">
-                3-Stage Technical Vetting Benchmarks
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {role.vettingBenchmarks.map((bench) => (
-                  <TrustTooltip
-                    key={bench.stage}
-                    fullWidth
-                    align="left"
-                    eyebrow={bench.stage}
-                    content={getVerbalization(bench.stage, bench.detail)}
-                    className="h-full group cursor-help rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            {/* Detailed Multi-Section Alternating Left-Right Content */}
+            <div className="flex flex-col gap-12 max-w-7xl mx-auto w-full">
+              {role.sections.map((section, sIdx) => {
+                const isEven = sIdx % 2 === 0;
+                return (
+                  <div
+                    key={section.heading}
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-10 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs"
                   >
-                    <div className="w-full h-full p-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant group-hover:border-light-primary transition-colors flex flex-col gap-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs text-light-primary">{bench.stage}</span>
-                        <Info
-                          className="w-3.5 h-3.5 text-light-on-surface-variant/65 group-hover:text-light-secondary transition-colors shrink-0"
-                          aria-hidden="true"
-                        />
+                    <div className={`lg:col-span-7 flex flex-col gap-4 ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs text-light-secondary font-bold tabular-nums">
+                          SECTION 0{sIdx + 1}
+                        </span>
+                        <div className="h-px bg-light-outline-variant flex-1" />
                       </div>
-                      <p className="font-body text-sm text-light-on-surface-variant leading-relaxed">
-                        {bench.detail}
-                      </p>
+                      <h2 className="font-headline text-2xl sm:text-3xl font-semibold text-light-on-surface">
+                        {section.heading}
+                      </h2>
+                      <div className="flex flex-col gap-3 font-body text-base text-light-on-surface-variant leading-relaxed">
+                        {section.paragraphs.map((p, idx) => (
+                          <p key={idx}>{p}</p>
+                        ))}
+                      </div>
+                      {section.bullets && (
+                        <ul className="flex flex-col gap-2.5 pt-2">
+                          {section.bullets.map((bullet, idx) => (
+                            <li key={idx} className="flex items-start gap-2.5 font-body text-sm sm:text-base text-light-on-surface">
+                              <CheckCircle2 className="w-4 h-4 text-light-secondary shrink-0 mt-1" aria-hidden="true" />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
-                  </TrustTooltip>
-                ))}
-              </div>
+
+                    <div className={`lg:col-span-5 h-full min-h-[280px] flex items-center justify-center p-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant/60 ${isEven ? 'order-2' : 'order-2 lg:order-1'}`}>
+                      <BannerArchitectureSvg variant={role.svgVariant} className="w-full h-auto max-h-[300px]" />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             {relatedCases.length > 0 && (
