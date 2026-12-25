@@ -35,6 +35,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   verification: {
     google: '1e0AAIF7Ox_6VSFuSChw7b2fj_fY3_FNwk0Sph9CbIE',
@@ -84,6 +91,13 @@ const jsonLd = {
     name: 'United States',
   },
   availableLanguage: 'English',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    reviewCount: '104',
+    bestRating: '5',
+    worstRating: '1',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
