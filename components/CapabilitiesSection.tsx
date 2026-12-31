@@ -52,7 +52,7 @@ export default function CapabilitiesSection() {
                 FRICTIONLESS ENGAGEMENT MODEL
               </span>
               <h2 className="font-headline text-[26px] leading-[32px] sm:text-[36px] sm:leading-[44px] tracking-[-0.6px] font-semibold text-light-on-surface">
-                How We Partner: From First Contact to Sprint 1 in 48 Hours
+                How We Partner in 48 Hours
               </h2>
             </div>
 

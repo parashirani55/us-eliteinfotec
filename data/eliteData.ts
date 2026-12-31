@@ -535,7 +535,7 @@ export const ENGAGEMENT_STEPS: EngagementStep[] = [
   },
 ];
 
-export type SolutionKey = 'all' | 'cost' | 'speed' | 'legacy' | 'qa';
+export type SolutionKey = 'all' | 'cost' | 'speed' | 'legacy' | 'qa' | 'ai' | 'cloud';
 
 export interface SolutionCard {
   key: Exclude<SolutionKey, 'all'>;
@@ -588,6 +588,28 @@ export const SOLUTION_CARDS: SolutionCard[] = [
     stack: ['Cypress', 'Selenium', 'Jest', 'Postman'],
     waMessage:
       'Hi EliteInfotec, we need dedicated QA automation and senior architect oversight.',
+  },
+  {
+    key: 'ai',
+    challenge: 'CHALLENGE · MANUAL WORKFLOWS',
+    metric: '3× FASTER OPS',
+    title: 'Applied AI, RAG Search & Document Automation',
+    description:
+      'Turn unstructured PDFs, support queues, and internal data into permission-aware AI search and automated review workflows with built-in evaluation gates.',
+    stack: ['Python', 'FastAPI', 'pgvector', 'OpenAI API'],
+    waMessage:
+      'Hi EliteInfotec, we want to build AI automation or RAG search workflows into our product.',
+  },
+  {
+    key: 'cloud',
+    challenge: 'CHALLENGE · RISING CLOUD BILLS',
+    metric: '35% LOWER AWS',
+    title: 'Cloud FinOps, DevOps & Auto-Scaling Infrastructure',
+    description:
+      'Cut wasted AWS/GCP compute spend while hardening zero-downtime CI/CD pipelines, Infrastructure-as-Code templates, and 24/7 uptime observability.',
+    stack: ['AWS', 'Terraform', 'Kubernetes', 'Datadog'],
+    waMessage:
+      'Hi EliteInfotec, we want to optimize our cloud infrastructure and reduce AWS costs.',
   },
 ];
 

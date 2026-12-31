@@ -1,21 +1,6 @@
 import type { Metadata } from 'next';
-import { Montserrat, Poppins } from 'next/font/google';
 import { MAIN_SITE_ORIGIN, resolveUsSiteOrigin } from '@/lib/site';
 import './globals.css';
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-montserrat',
-  display: 'swap',
-});
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-poppins',
-  display: 'swap',
-});
 
 const siteUrl = resolveUsSiteOrigin();
 const canonicalUrl = `${siteUrl}/`;
@@ -102,12 +87,15 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en-US"
-      suppressHydrationWarning
-      className={`${montserrat.variable} ${poppins.variable}`}
-    >
+    <html lang="en-US" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
         <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
         <link
           rel="preconnect"

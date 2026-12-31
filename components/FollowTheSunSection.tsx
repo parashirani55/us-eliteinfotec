@@ -5,12 +5,34 @@ import { BadgeCheck, CheckCircle2, Code2, Info, MessageCircle, PenTool, Users } 
 import { AnimatePresence, motion } from 'motion/react';
 import { SUN_PHASES, SUN_TIMEZONES, SunTimezone, whatsappUrl } from '@/data/eliteData';
 import { getVerbalization } from '@/data/verbalizations';
-import { SplitWorkflowSvg } from './ArchitectureSvgs';
 import { EASE_OUT_EXPO, Reveal, TabHighlight } from './MotionPrimitives';
 import TrustTooltip from './TrustTooltip';
+import sunPhase1Img from '@/src/assets/images/sun_phase1_sync_1798712577535.jpg';
+import sunPhase2Img from '@/src/assets/images/sun_phase2_specs_1798712578273.jpg';
+import sunPhase3Img from '@/src/assets/images/sun_phase3_sprint_1798712578273.jpg';
+import sunPhase4Img from '@/src/assets/images/sun_phase4_dawn_1798712579039.jpg';
 
 const PHASE_ICONS = [Users, PenTool, Code2, BadgeCheck];
 const BAR_COL_SPANS = ['col-span-3', 'col-span-3', 'col-span-4', 'col-span-2'];
+
+const SUN_PHASE_IMAGES: Record<number, { src: string; alt: string }> = {
+  1: {
+    src: sunPhase1Img.src,
+    alt: 'Morning live video standup call between product leads and remote senior engineers',
+  },
+  2: {
+    src: sunPhase2Img.src,
+    alt: 'Product designer shaping UI wireframes and design tokens during afternoon focus hours',
+  },
+  3: {
+    src: sunPhase3Img.src,
+    alt: 'Senior software engineer building features and running automated QA tests overnight',
+  },
+  4: {
+    src: sunPhase4Img.src,
+    alt: 'Startup CTO reviewing clean pull requests and green deployments at dawn',
+  },
+};
 
 export default function FollowTheSunSection() {
   const [tz, setTz] = useState<SunTimezone>('est');
@@ -179,11 +201,11 @@ export default function FollowTheSunSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch lg:min-h-[430px]"
             >
-              {/* Left: Phase Narrative & Deliverables */}
-              <div className="lg:col-span-7 flex flex-col justify-between gap-5 py-1">
-                <div className="flex flex-col gap-4">
+              {/* Left: Phase Narrative, Deliverables & Compact Live Activity Feed */}
+              <div className="lg:col-span-6 flex flex-col justify-between gap-5 py-1 h-full">
+                <div className="flex flex-col gap-3.5">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-light-secondary tabular-nums">
                       <span className="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true" />
@@ -201,11 +223,11 @@ export default function FollowTheSunSection() {
                     {phaseData.title}
                   </h3>
 
-                  <p className="font-body text-sm sm:text-base leading-[23px] sm:leading-[26px] text-light-on-surface-variant">
+                  <p className="font-body text-sm sm:text-[15px] leading-[23px] text-light-on-surface-variant">
                     {phaseData.desc}
                   </p>
 
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
                     {phaseData.bullets.map((b, bIdx) => (
                       <li key={b}>
                         <TrustTooltip
@@ -216,7 +238,7 @@ export default function FollowTheSunSection() {
                           className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                         >
                           <div className="flex items-center justify-between gap-2 w-full py-1 px-1.5 rounded-lg hover:bg-light-surface-container-low/70 transition-colors">
-                            <div className="flex items-center gap-2 font-body text-sm text-light-on-surface">
+                            <div className="flex items-center gap-2 font-body text-xs sm:text-sm text-light-on-surface">
                               <CheckCircle2
                                 className="w-4 h-4 text-light-secondary shrink-0"
                                 aria-hidden="true"
@@ -234,9 +256,35 @@ export default function FollowTheSunSection() {
                       </li>
                     ))}
                   </ul>
+
+                  {/* Compact Live Handoff Logs */}
+                  <div className="flex flex-col gap-1.5 pt-2 border-t border-light-outline-variant/60">
+                    {phaseData.logs.map(([channel, detail], idx) => (
+                      <TrustTooltip
+                        key={channel}
+                        fullWidth
+                        align="left"
+                        eyebrow={`LIVE LOG · ${stamps[idx]}`}
+                        content={`${channel}: ${detail}. Synced transparently inside your own Slack, GitHub, and Jira boards during ${tzData.label}.`}
+                        className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                      >
+                        <div className="w-full px-3 py-2 rounded-lg bg-light-surface-container-low/85 border border-light-outline-variant/70 group-hover:border-light-primary/40 transition-colors flex items-center justify-between gap-3 text-left font-mono text-xs">
+                          <div className="min-w-0 truncate">
+                            <span className="font-semibold text-light-primary">{channel}</span>
+                            <span className="text-light-outline mx-1.5">·</span>
+                            <span className="font-body text-light-on-surface-variant">{detail}</span>
+                          </div>
+                          <span className="inline-flex items-center gap-1 text-light-secondary shrink-0 tabular-nums text-[11px]">
+                            <span>{stamps[idx]}</span>
+                            <Info className="w-3 h-3 opacity-80" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </TrustTooltip>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3 sm:gap-4">
+                <div className="pt-1 flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3 sm:gap-4">
                   <a
                     href={whatsappUrl(
                       'Hi EliteInfotec, I want to set up a 24-hour follow-the-sun engineering pod.'
@@ -262,61 +310,59 @@ export default function FollowTheSunSection() {
                 </div>
               </div>
 
-              {/* Right: Simulated Live Handoff Log */}
-              <div className="lg:col-span-5 bg-light-primary bg-arch-grid-dark text-light-on-primary rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4 border border-light-primary-container h-full">
-                <div className="flex items-center justify-between border-b border-light-on-primary/15 pb-3">
-                  <div>
-                    <span className="font-mono text-xs text-light-secondary-container">
-                      LIVE HANDOFF FEED
-                    </span>
-                    <h4 className="font-headline text-base font-semibold text-light-on-primary mt-0.5">
-                      {phaseData.logTitle}
-                    </h4>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-light-secondary-container shrink-0">
-                    <span className="relative flex h-2 w-2" aria-hidden="true">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-light-secondary-container opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-light-secondary-container" />
-                    </span>
-                    ACTIVE
+              {/* Right: Matched Equal-Height Unique Phase Studio Image */}
+              <div className="lg:col-span-6 relative w-full h-[260px] sm:h-[320px] lg:h-auto lg:min-h-[430px] rounded-xl overflow-hidden border border-light-outline-variant bg-light-primary shadow-md">
+                {SUN_PHASES.map((p) => {
+                  const isActive = p.phase === phase;
+                  const img = SUN_PHASE_IMAGES[p.phase];
+                  return (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      key={p.phase}
+                      src={img.src}
+                      alt={img.alt}
+                      loading="eager"
+                      decoding="async"
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 ease-out ${
+                        isActive ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0 pointer-events-none'
+                      }`}
+                    />
+                  );
+                })}
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#00112D]/85 via-[#00112D]/18 to-[#00112D]/25"
+                />
+
+                {/* Top Overlay Label */}
+                <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-1 rounded-md bg-[#00112D]/80 border border-white/15 backdrop-blur-xs font-mono text-[10.5px] font-semibold tracking-wide text-light-secondary-container">
+                    {phaseData.logTitle}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-[#00112D]/80 border border-white/15 backdrop-blur-xs font-mono text-[10.5px] font-medium text-white tabular-nums">
+                    {tzData.label}
                   </span>
                 </div>
 
-                <SplitWorkflowSvg variant="sun" phase={phase} tzLabel={tzData.label} />
-
-                <div className="flex flex-col gap-2 font-mono text-xs">
-                  {phaseData.logs.map(([channel, detail], idx) => (
-                    <TrustTooltip
-                      key={channel}
-                      fullWidth
-                      align="right"
-                      eyebrow={`LIVE LOG · ${stamps[idx]}`}
-                      content={`${channel}: ${detail}. Synced transparently inside your own Slack, GitHub, and Jira boards during ${tzData.label}.`}
-                      className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container"
-                    >
-                      <div className="w-full p-3 rounded-lg bg-light-primary-container/90 border border-light-on-primary/10 group-hover:border-light-secondary-container/60 transition-colors flex items-start justify-between gap-2 text-left">
-                        <div>
-                          <div className="text-light-secondary-container">{channel}</div>
-                          <div className="text-light-on-primary opacity-90 mt-0.5">{detail}</div>
-                        </div>
-                        <span className="inline-flex items-center gap-1 text-light-secondary-container shrink-0 tabular-nums">
-                          <span>{stamps[idx]}</span>
-                          <Info className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
-                        </span>
-                      </div>
-                    </TrustTooltip>
-                  ))}
-                </div>
-
-                <div className="pt-2 border-t border-light-on-primary/15 flex items-center justify-between text-xs font-mono">
-                  <span className="text-light-on-primary/70">CYCLE VELOCITY</span>
+                {/* Bottom Overlay Velocity Strip */}
+                <div className="absolute bottom-4 left-4 right-4 z-20 rounded-lg bg-[#00112D]/82 border border-white/15 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
+                  <div className="flex flex-col">
+                    <span className="font-mono text-[10px] tracking-[0.5px] text-light-secondary-container uppercase">
+                      CYCLE VELOCITY
+                    </span>
+                    <span className="font-headline text-sm sm:text-base font-semibold text-white">
+                      {tzData.times[phase - 1]}
+                    </span>
+                  </div>
                   <TrustTooltip
                     align="right"
                     eyebrow="FOLLOW-THE-SUN BENCHMARK"
                     content="Overnight execution + morning live alignment produces two engineering shifts per calendar day without overtime burn."
                     className="cursor-help rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container"
                   >
-                    <span className="inline-flex items-center gap-1.5 text-light-secondary-container border-b border-dotted border-light-secondary-container/50">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-light-secondary-container border-b border-dotted border-light-secondary-container/50">
                       <span>2.0x FASTER DELIVERY</span>
                       <Info className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>

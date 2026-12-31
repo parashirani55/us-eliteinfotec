@@ -102,6 +102,10 @@ export const VERBALIZATIONS: Record<string, string> = {
     'Strangler-fig incremental refactoring migrates live traffic and databases without interrupting active customer transactions.',
   '98.4% PASS RATE':
     'Automated Playwright, Cypress, and Jest regression gates verified across 104+ global client production codebases.',
+  '3× FASTER OPS':
+    'Automating OCR document extraction, ticket triage, and RAG retrieval reduces manual operations workload by over 65%.',
+  '35% LOWER AWS':
+    'Graviton right-sizing, VPC endpoint routing, and non-prod auto-hibernation typically trim cloud spend inside two sprints.',
   'Hourly Rate Range':
     'All-inclusive hourly cost covering senior engineer pay, payroll compliance, benefits, and Principal Architect code review.',
   'Timezone Alignment':
