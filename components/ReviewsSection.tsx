@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ALL_REVIEWS, ReviewRegion } from '@/data/eliteData';
 import { EASE_OUT_EXPO, Reveal, TabHighlight } from './MotionPrimitives';
 import TrustTooltip from './TrustTooltip';
+import UserAvatarSvg from './UserAvatarSvg';
 
 interface ReviewsSectionProps {
   onOpenDrawer: (topic: string) => void;
@@ -18,18 +19,6 @@ const REGION_TABS: { key: ReviewRegion; label: string }[] = [
   { key: 'uae', label: 'UAE (28)' },
 ];
 
-const AVATAR_TONES = [
-  'bg-light-primary text-light-on-primary',
-  'bg-light-secondary text-light-on-secondary',
-  'bg-light-primary-container text-light-on-primary',
-];
-
-function getInitials(name: string): string {
-  const clean = name.replace(/^Dr\.\s+/i, '').trim();
-  const parts = clean.split(/[\s-]+/);
-  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return clean.slice(0, 2).toUpperCase();
-}
 
 export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
   const [region, setRegion] = useState<ReviewRegion>('us');
@@ -163,7 +152,7 @@ export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
         <div
           onMouseEnter={() => setHoverPaused(true)}
           onMouseLeave={() => setHoverPaused(false)}
-          className="overflow-hidden"
+          className="overflow-x-clip py-1.5 -my-1.5"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -175,13 +164,11 @@ export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
             >
               {visibleSlice.map((review, idx) => {
-                const initials = getInitials(review.name);
-                const avatarTone = AVATAR_TONES[(start + idx) % AVATAR_TONES.length];
                 const tabletSpan = idx === 2 ? 'md:col-span-2 lg:col-span-1' : '';
                 return (
                   <article
                     key={`${review.name}-${start + idx}`}
-                    className={`${tabletSpan} bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-light-primary`}
+                    className={`group ${tabletSpan} bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-light-primary`}
                   >
                     <div className="flex flex-col gap-3">
                       <div className="flex items-center justify-between gap-2">
@@ -201,12 +188,7 @@ export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
 
                     <div className="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-2">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div
-                          className={`w-10 h-10 rounded-full ${avatarTone} flex items-center justify-center font-headline text-sm font-semibold shrink-0`}
-                          aria-hidden="true"
-                        >
-                          {initials}
-                        </div>
+                        <UserAvatarSvg name={review.name} seed={idx} size={48} />
                         <div className="min-w-0">
                           <div className="font-headline text-sm font-semibold text-light-on-surface truncate">
                             {review.name}

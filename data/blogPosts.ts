@@ -270,7 +270,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Synthetic Development Datasets',
         paragraphs: [
-          'Dedicated developers must always build and test against anonymized synthetic records—never production patient dumps on local laptops.',
+          'Dedicated developers must always build and test against anonymized synthetic records, never production patient dumps on local laptops.',
         ],
       },
     ],
@@ -369,7 +369,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'October 19, 2026',
     readTime: '7 min read',
     excerpt:
-      'Where early-stage and Series A SaaS startups quietly overpay AWS—and how Terraform right-sizing fixes it within two sprints.',
+      'Where early-stage and Series A SaaS startups quietly overpay AWS, and how Terraform right-sizing fixes it within two sprints.',
     intro:
       'Cloud bills frequently balloon faster than ARR when staging environments run 24/7 and oversized instances sit at 8% CPU utilization. Smart FinOps recovers runway immediately.',
     sections: [
@@ -423,7 +423,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'October 9, 2026',
     readTime: '9 min read',
     excerpt:
-      'Why floating-point balances and unguarded payment callbacks fail FinTech audits—and how append-only ledgers prevent drift.',
+      'Why floating-point balances and unguarded payment callbacks fail FinTech audits, and how append-only ledgers prevent drift.',
     intro:
       'In financial software, retrying a timed-out HTTP request must never credit or debit an account twice. Clean double-entry schemas and deterministic idempotency keys protect customer funds.',
     sections: [
@@ -479,7 +479,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       'Eliminate chain-of-title gaps, open-source license risks, and missing test coverage well before term-sheet diligence begins.',
     intro:
-      'Smart technical diligence takes days when your legal IP assignment, dependency licensing, and automated test pipelines are organized—or weeks of valuation friction when they are not.',
+      'Smart technical diligence takes days when your legal IP assignment, dependency licensing, and automated test pipelines are organized, or weeks of valuation friction when they are not.',
     sections: [
       {
         heading: 'Four Artifacts Diligence Auditors Request Day One',

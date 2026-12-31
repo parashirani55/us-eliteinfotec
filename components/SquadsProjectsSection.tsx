@@ -371,7 +371,7 @@ export default function SquadsProjectsSection() {
                     }`}
                   >
                     <Link
-                      href={`/case-studies/${proj.slug}`}
+                      href="#discovery-form"
                       className="block flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                     >
                       <div className="relative aspect-[480/270] bg-light-primary overflow-hidden border-b border-light-outline-variant">
@@ -418,10 +418,10 @@ export default function SquadsProjectsSection() {
 
                       <div className="flex items-center justify-between gap-2">
                         <Link
-                          href={`/case-studies/${proj.slug}`}
+                          href="#discovery-form"
                           className="inline-flex items-center gap-1 font-label text-xs font-semibold text-light-primary hover:underline whitespace-nowrap"
                         >
-                          <span>Full Case Study</span>
+                          <span>Request Similar Build</span>
                           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </Link>
                       </div>

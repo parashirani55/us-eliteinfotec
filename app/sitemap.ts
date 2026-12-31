@@ -3,79 +3,29 @@ import { resolveUsSiteOrigin } from '@/lib/site';
 
 export const revalidate = 3600;
 
-const SITE_LAST_MODIFIED = new Date('2026-12-18T00:00:00.000Z');
+const SITE_LAST_MODIFIED = new Date('2026-12-30T00:00:00.000Z');
 
-const HIGH_PRIORITY_PATHS = new Set([
-  '/services',
-  '/pricing',
-  '/about',
-  '/contact',
-  '/hire',
-  '/solutions',
-  '/dedicated-developers-us',
-  '/custom-software-development-us',
-  '/saas-development-agency-us',
-  '/dedicated-engineering-squads-us',
-  '/it-staff-augmentation-us',
-]);
-
-const UTILITY_PATHS = new Set([
-  '/privacy-policy',
-  '/terms-of-service',
-  '/client-portal',
-  '/client-onboarding',
-]);
+const PAGE_CONFIGS: {
+  path: string;
+  priority: number;
+  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+}[] = [
+  { path: '', priority: 1.0, changeFrequency: 'weekly' },
+  { path: '/about', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/pricing', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/faq', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/contact', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/privacy-policy', priority: 0.4, changeFrequency: 'monthly' },
+  { path: '/terms-of-service', priority: 0.4, changeFrequency: 'monthly' },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = resolveUsSiteOrigin();
 
-  const staticPaths = [
-    '',
-    '/about',
-    '/contact',
-    '/services',
-    '/hire',
-    '/solutions',
-    '/dedicated-developers-us',
-    '/custom-software-development-us',
-    '/saas-development-agency-us',
-    '/it-staff-augmentation-us',
-    '/react-node-developers-us',
-    '/python-developers-us',
-    '/flutter-mobile-developers-us',
-    '/ui-ux-design-agency-us',
-    '/qa-automation-testing-us',
-    '/cloud-migration-devops-us',
-    '/startup-mvp-development-us',
-    '/dedicated-engineering-squads-us',
-    '/legacy-software-modernization-us',
-    '/fintech-software-development-us',
-    '/healthtech-software-development-us',
-    '/pricing',
-    '/privacy-policy',
-    '/terms-of-service',
-    '/faq',
-    '/reviews',
-    '/engineering-process',
-    '/client-portal',
-    '/client-onboarding',
-    '/enterprise-security',
-    '/global-delivery-centers',
-  ];
-
-  const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => {
-    const url = path === '' ? `${siteUrl}/` : `${siteUrl}${path}`;
-    const priority =
-      path === '' ? 1.0 : HIGH_PRIORITY_PATHS.has(path) ? 0.9 : UTILITY_PATHS.has(path) ? 0.4 : 0.8;
-    const changeFrequency = UTILITY_PATHS.has(path) ? 'monthly' : 'weekly';
-
-    return {
-      url,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency,
-      priority,
-    };
-  });
-
-  return staticEntries;
+  return PAGE_CONFIGS.map(({ path, priority, changeFrequency }) => ({
+    url: path === '' ? `${siteUrl}/` : `${siteUrl}${path}`,
+    lastModified: SITE_LAST_MODIFIED,
+    changeFrequency,
+    priority,
+  }));
 }

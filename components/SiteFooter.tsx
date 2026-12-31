@@ -4,10 +4,9 @@ import { IMAGES, whatsappUrl } from '@/data/eliteData';
 import SafeImage from './SafeImage';
 
 const COMPACT_LINKS = [
-  { href: '/services', label: 'Services' },
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/hire', label: 'Hire Stacks' },
-  { href: '/solutions', label: 'Solutions' },
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
 ];

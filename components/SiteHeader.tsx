@@ -6,12 +6,13 @@ import { ShieldCheck, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { IMAGES } from '@/data/eliteData';
 import SafeImage from './SafeImage';
+import GsapScrollProgress from './GsapScrollProgress';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
 
 const NAV_LINKS = [
-  { href: '/services', label: 'Services' },
   { href: '/about', label: 'About' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -112,6 +113,7 @@ export default function SiteHeader() {
             </motion.nav>
           )}
         </AnimatePresence>
+        <GsapScrollProgress />
       </header>
     </>
   );

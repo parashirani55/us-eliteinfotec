@@ -88,36 +88,39 @@ export default function TrustAndFormSection() {
                     content={card.tooltip}
                     className="h-full group cursor-help rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   >
-                    <div className="h-full w-full p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-3 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-light-primary">
-                      <div className="flex flex-col gap-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="w-10 h-10 rounded-lg bg-light-surface-container-low text-light-secondary flex items-center justify-center shrink-0">
+                    <div className="relative overflow-hidden h-full w-full p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-4 transition-all duration-200 group-hover:-translate-y-1 group-hover:border-light-primary group-hover:shadow-md">
+                      <div className="flex flex-col gap-3.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="w-11 h-11 rounded-xl bg-light-primary text-light-secondary-container flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:bg-light-secondary group-hover:text-white">
                             <Icon className="w-5 h-5" aria-hidden="true" />
                           </div>
-                          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-light-secondary">
-                            {card.highlight && (
-                              <span
-                                className="w-1.5 h-1.5 rounded-full bg-light-secondary"
-                                aria-hidden="true"
-                              />
-                            )}
-                            <span>{card.tag}</span>
-                            <Info
-                              className="w-3.5 h-3.5 text-light-on-surface-variant/70 group-hover:text-light-secondary transition-colors"
-                              aria-hidden="true"
-                            />
+                          <span className="font-headline text-sm font-bold text-light-outline/75 tabular-nums group-hover:text-light-secondary transition-colors">
+                            0{idx + 1}
                           </span>
                         </div>
-                        <h3 className="font-headline text-base font-semibold text-light-on-surface">
-                          {card.title}
-                        </h3>
+                        <div className="flex flex-col gap-1">
+                          <span className="font-body text-[11px] font-semibold tracking-wider uppercase text-light-secondary">
+                            {card.tag}
+                          </span>
+                          <h3 className="font-headline text-base font-semibold text-light-on-surface">
+                            {card.title}
+                          </h3>
+                        </div>
                         <p className="font-body text-sm leading-[22px] text-light-on-surface-variant">
                           {card.desc}
                         </p>
                       </div>
-                      <span className="font-mono text-[11px] text-light-primary/80 border-t border-light-outline-variant/60 pt-2.5 inline-flex items-center gap-1">
-                        <span>Hover or tap for contract specifics</span>
-                      </span>
+                      <div className="border-t border-light-outline-variant/60 pt-3 flex items-center justify-between font-body text-[11px] font-medium text-light-secondary">
+                        <span>Contract specifics</span>
+                        <Info
+                          className="w-3.5 h-3.5 opacity-75 group-hover:opacity-100 transition-opacity"
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-light-secondary scale-x-0 origin-left transition-transform duration-300 ease-out group-hover:scale-x-100"
+                      />
                     </div>
                   </TrustTooltip>
                 </StaggerItem>

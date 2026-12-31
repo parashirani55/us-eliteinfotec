@@ -1,7 +1,11 @@
 'use client';
 
-import { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { ReactNode, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion } from 'motion/react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
@@ -12,23 +16,43 @@ interface RevealProps {
   y?: number;
 }
 
-export function Reveal({ children, className = '', delay = 0, y = 18 }: RevealProps) {
-  const prefersReduced = useReducedMotion();
+export function Reveal({ children, className = '', delay = 0, y = 20 }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        el,
+        { autoAlpha: 0, y },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.65,
+          delay,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true,
+          },
+        }
+      );
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, [delay, y]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
-      className={className}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -39,30 +63,48 @@ interface StaggerGridProps {
 }
 
 export function StaggerGrid({ children, className = '', delay = 0 }: StaggerGridProps) {
-  const prefersReduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
+  useEffect(() => {
+    const container = ref.current;
+    if (!container) return;
+
+    const items = Array.from(container.children).filter(
+      (child): child is HTMLElement => child instanceof HTMLElement
+    );
+    if (items.length === 0) return;
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        items,
+        { autoAlpha: 0, y: 18 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.6,
+          delay,
+          stagger: 0.07,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: {
+            trigger: container,
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, [delay]);
 
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: 0.06,
-            delayChildren: delay,
-          },
-        },
-      }}
-      className={className}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -73,21 +115,7 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
-  return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 16 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.5, ease: EASE_OUT_EXPO },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 interface TabPillProps {

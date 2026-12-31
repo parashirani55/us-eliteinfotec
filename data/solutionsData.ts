@@ -432,7 +432,7 @@ export const SOLUTIONS_PAGES: SolutionPageSpec[] = [
       {
         question: 'Do your engineers collaborate well with Linear and Notion-based Colorado remote teams?',
         answer:
-          'Yes. Our teams adapt directly into your existing stack—whether Jira, Linear, Shortcut, Slack, or Microsoft Teams.',
+          'Yes. Our teams adapt directly into your existing stack, whether Jira, Linear, Shortcut, Slack, or Microsoft Teams.',
       },
       {
         question: 'Can we start with an MVP sprint before moving to an ongoing dedicated pod?',
@@ -483,7 +483,7 @@ export const SOLUTIONS_PAGES: SolutionPageSpec[] = [
       {
         question: 'Do Atlanta clients get direct daily communication with engineers?',
         answer:
-          'Always. Your team interacts directly with assigned engineers in Slack and EST daily standups—never trapped behind account managers.',
+          'Always. Your team interacts directly with assigned engineers in Slack and EST daily standups, never trapped behind account managers.',
       },
     ],
   },
@@ -800,7 +800,7 @@ export const SOLUTIONS_PAGES: SolutionPageSpec[] = [
       {
         question: 'How do you enforce document access permissions inside enterprise RAG search?',
         answer:
-          'We filter vector and keyword queries by user group ACLs at retrieval time inside PostgreSQL/Qdrant—never post-filtering after generation.',
+          'We filter vector and keyword queries by user group ACLs at retrieval time inside PostgreSQL/Qdrant, never post-filtering after generation.',
       },
       {
         question: 'What happens when an AI extraction has low confidence?',
@@ -915,7 +915,7 @@ export const SOLUTIONS_PAGES: SolutionPageSpec[] = [
     heroSummary:
       'Replace error-prone audit spreadsheets with continuous control monitoring APIs, automated AWS/GitHub evidence collectors, and verifiable CCPA/GDPR data deletion orchestration.',
     localContext:
-      'Enterprise buyers and regulators demand cryptographic proof—not static PDF policies. Our security-minded engineering teams build automated governance platforms that discover PII, collect evidence, and log every action immutably.',
+      'Enterprise buyers and regulators demand cryptographic proof, not static PDF policies. Our security-minded engineering teams build automated governance platforms that discover PII, collect evidence, and log every action immutably.',
     benchmarkSaving: '70% Less Engineering Time Spent Preparing Security Audits',
     keyCapabilities: [
       {

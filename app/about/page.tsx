@@ -214,7 +214,7 @@ export default function AboutUsPage() {
                 </h2>
               </div>
               <Link
-                href="/engineering-process"
+                href="/#engagement"
                 className="inline-flex items-center gap-1.5 font-label text-sm font-semibold text-light-primary hover:underline"
               >
                 <span>See 48-Hour Onboarding Process</span>
