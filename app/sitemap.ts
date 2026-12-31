@@ -1,8 +1,4 @@
 import type { MetadataRoute } from 'next';
-import { BLOG_POSTS } from '@/data/blogPosts';
-import { ALL_PROJECT_CASES } from '@/data/eliteData';
-import { HIRE_ROLES } from '@/data/hireRoles';
-import { SOLUTIONS_PAGES } from '@/data/solutionsData';
 import { resolveUsSiteOrigin } from '@/lib/site';
 
 export const revalidate = 3600;
@@ -13,7 +9,6 @@ const HIGH_PRIORITY_PATHS = new Set([
   '/services',
   '/pricing',
   '/about',
-  '/case-studies',
   '/contact',
   '/hire',
   '/solutions',
@@ -39,8 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/contact',
     '/services',
-    '/case-studies',
-    '/blog',
     '/hire',
     '/solutions',
     '/dedicated-developers-us',
@@ -63,7 +56,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/terms-of-service',
     '/faq',
     '/reviews',
-    '/case-studies-gallery',
     '/engineering-process',
     '/client-portal',
     '/client-onboarding',
@@ -85,43 +77,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  const hireEntries: MetadataRoute.Sitemap = HIRE_ROLES.map((role) => ({
-    url: `${siteUrl}/hire/${role.slug}`,
-    lastModified: SITE_LAST_MODIFIED,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
-
-  const solutionEntries: MetadataRoute.Sitemap = SOLUTIONS_PAGES.map((sol) => ({
-    url: `${siteUrl}/solutions/${sol.slug}`,
-    lastModified: SITE_LAST_MODIFIED,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
-
-  const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => {
-    const parsed = new Date(post.date);
-    const lastModified = Number.isNaN(parsed.getTime()) ? SITE_LAST_MODIFIED : parsed;
-    return {
-      url: `${siteUrl}/blog/${post.slug}`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    };
-  });
-
-  const caseStudyEntries: MetadataRoute.Sitemap = ALL_PROJECT_CASES.map((item) => ({
-    url: `${siteUrl}/case-studies/${item.slug}`,
-    lastModified: SITE_LAST_MODIFIED,
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  }));
-
-  return [
-    ...staticEntries,
-    ...hireEntries,
-    ...solutionEntries,
-    ...blogEntries,
-    ...caseStudyEntries,
-  ];
+  return staticEntries;
 }

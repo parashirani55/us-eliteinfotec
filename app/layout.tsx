@@ -55,9 +55,9 @@ export const metadata: Metadata = {
     'React Node Python Flutter engineers',
   ],
   icons: {
-    icon: '/assets/aistudio/E-1.1_2cf10262.png',
-    shortcut: '/assets/aistudio/E-1.1_2cf10262.png',
-    apple: '/assets/aistudio/E-1.1_2cf10262.png',
+    icon: '/assets/aistudio/favicon-300x300_525d4220.jpg',
+    shortcut: '/assets/aistudio/favicon-300x300_525d4220.jpg',
+    apple: '/assets/aistudio/favicon-300x300_525d4220.jpg',
   },
   openGraph: {
     title: 'Dedicated Software Engineers for US Teams ($15–$20/hr) | EliteInfotec',
