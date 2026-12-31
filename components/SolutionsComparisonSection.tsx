@@ -36,27 +36,27 @@ export default function SolutionsComparisonSection() {
               <table className="w-full text-left border-collapse min-w-[700px]">
                 <thead>
                   <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
-                    <th className="sticky left-0 z-10 bg-light-surface-container-low py-3.5 px-4 font-headline text-sm sm:text-base font-semibold text-light-on-surface border-r border-light-outline-variant md:border-r-0">
+                    <th className="sticky left-0 z-10 bg-light-surface-container-low py-2.5 px-3.5 font-headline text-xs sm:text-sm font-semibold text-light-on-surface border-r border-light-outline-variant md:border-r-0">
                       Feature / Metric
                     </th>
-                    <th className="py-3.5 px-4 font-headline text-sm sm:text-base font-semibold text-light-on-surface-variant">
+                    <th className="py-2.5 px-3.5 font-headline text-xs sm:text-sm font-semibold text-light-on-surface-variant">
                       US Domestic Agency
                     </th>
-                    <th className="py-3.5 px-4 font-headline text-sm sm:text-base font-semibold text-light-on-surface-variant">
+                    <th className="py-2.5 px-3.5 font-headline text-xs sm:text-sm font-semibold text-light-on-surface-variant">
                       Freelance Platforms
                     </th>
-                    <th className="py-3.5 px-4 font-headline text-sm sm:text-base font-semibold text-light-on-surface-variant">
+                    <th className="py-2.5 px-3.5 font-headline text-xs sm:text-sm font-semibold text-light-on-surface-variant">
                       Traditional Offshore
                     </th>
-                    <th className="py-3.5 px-4 font-headline text-sm sm:text-base font-semibold text-light-on-primary bg-light-primary">
+                    <th className="py-2.5 px-3.5 font-headline text-xs sm:text-sm font-semibold text-light-on-primary bg-light-primary">
                       EliteInfotec (US Model)
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-light-outline-variant font-body text-xs sm:text-sm">
+                <tbody className="divide-y divide-light-outline-variant font-body text-xs">
                   {COMPARISON_ROWS.map((row) => (
                     <tr key={row.feature} className="hover:bg-light-surface-container-low/50 transition-colors">
-                      <td className="sticky left-0 z-10 bg-light-surface-container-lowest py-3.5 px-4 font-title text-sm sm:text-base font-semibold text-light-on-surface border-r border-light-outline-variant md:border-r-0">
+                      <td className="sticky left-0 z-10 bg-light-surface-container-lowest py-2.5 px-3.5 font-title text-xs sm:text-[13px] font-semibold text-light-on-surface border-r border-light-outline-variant md:border-r-0">
                         <TrustTooltip
                           portal
                           align="left"
@@ -66,33 +66,33 @@ export default function SolutionsComparisonSection() {
                         >
                           <span className="inline-flex items-center gap-1.5 border-b border-dotted border-light-outline/80">
                             <span>{row.feature}</span>
-                            <Info className="w-3.5 h-3.5 text-light-on-surface-variant/70 shrink-0" aria-hidden="true" />
+                            <Info className="w-3 h-3 text-light-on-surface-variant/70 shrink-0" aria-hidden="true" />
                           </span>
                         </TrustTooltip>
                       </td>
                       <td
-                        className={`py-3.5 px-4 text-light-on-surface-variant ${
+                        className={`py-2.5 px-3.5 text-light-on-surface-variant ${
                           row.tabular ? 'tabular-nums' : ''
                         }`}
                       >
                         {row.usAgency}
                       </td>
                       <td
-                        className={`py-3.5 px-4 text-light-on-surface-variant ${
+                        className={`py-2.5 px-3.5 text-light-on-surface-variant ${
                           row.tabular ? 'tabular-nums' : ''
                         }`}
                       >
                         {row.freelance}
                       </td>
                       <td
-                        className={`py-3.5 px-4 text-light-on-surface-variant ${
+                        className={`py-2.5 px-3.5 text-light-on-surface-variant ${
                           row.tabular ? 'tabular-nums' : ''
                         }`}
                       >
                         {row.offshore}
                       </td>
                       <td
-                        className={`py-3.5 px-4 font-label font-semibold text-light-secondary bg-light-secondary-container/20 ${
+                        className={`py-2.5 px-3.5 font-label font-semibold text-light-secondary bg-light-secondary-container/20 ${
                           row.tabular ? 'tabular-nums' : ''
                         }`}
                       >
@@ -105,7 +105,7 @@ export default function SolutionsComparisonSection() {
                         >
                           <span className="inline-flex items-center gap-1.5 border-b border-dotted border-light-secondary/60">
                             <span>{row.elite}</span>
-                            <Info className="w-3.5 h-3.5 opacity-80 shrink-0" aria-hidden="true" />
+                            <Info className="w-3 h-3 opacity-80 shrink-0" aria-hidden="true" />
                           </span>
                         </TrustTooltip>
                       </td>

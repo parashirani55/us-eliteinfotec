@@ -97,47 +97,47 @@ export default function ContactUsPage() {
                   <h2 className="font-headline text-2xl font-semibold mt-1">Direct Channels</h2>
                 </div>
 
-                <div className="flex flex-col gap-4 font-body text-sm">
-                  <div className="p-4 rounded-xl bg-light-primary-container border border-light-on-primary/10">
-                    <div className="flex items-center gap-2 font-semibold text-light-on-primary mb-1">
-                      <MessageCircle className="w-4 h-4 text-light-secondary-container" aria-hidden="true" />
+                <div className="flex flex-col gap-2.5 font-body text-xs sm:text-sm">
+                  <div className="p-3 rounded-lg bg-light-primary-container border border-light-on-primary/10">
+                    <div className="flex items-center gap-2 font-semibold text-light-on-primary mb-0.5">
+                      <MessageCircle className="w-3.5 h-3.5 text-light-secondary-container" aria-hidden="true" />
                       <span>WhatsApp Solutions Desk</span>
                     </div>
                     <a
                       href={whatsappUrl('Hi EliteInfotec, I would like to schedule a discovery call and NDA.')}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-sm text-light-secondary-container hover:underline tabular-nums"
+                      className="font-mono text-xs text-light-secondary-container hover:underline tabular-nums"
                     >
                       +91 812 823 4673
                     </a>
-                    <p className="text-xs text-light-on-primary/75 mt-1">
+                    <p className="text-[11px] text-light-on-primary/75 mt-0.5">
                       Average live response under 10 minutes
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-light-primary-container border border-light-on-primary/10">
-                    <div className="flex items-center gap-2 font-semibold text-light-on-primary mb-1">
-                      <Mail className="w-4 h-4 text-light-secondary-container" aria-hidden="true" />
+                  <div className="p-3 rounded-lg bg-light-primary-container border border-light-on-primary/10">
+                    <div className="flex items-center gap-2 font-semibold text-light-on-primary mb-0.5">
+                      <Mail className="w-3.5 h-3.5 text-light-secondary-container" aria-hidden="true" />
                       <span>Direct Engineering Email</span>
                     </div>
                     <a
                       href="mailto:info@eliteinfotec.in"
-                      className="font-mono text-sm text-light-secondary-container hover:underline"
+                      className="font-mono text-xs text-light-secondary-container hover:underline"
                     >
                       info@eliteinfotec.in
                     </a>
-                    <p className="text-xs text-light-on-primary/75 mt-1">
+                    <p className="text-[11px] text-light-on-primary/75 mt-0.5">
                       Proposals, NDAs &amp; technical architecture briefs
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-light-primary-container border border-light-on-primary/10">
-                    <div className="flex items-center gap-2 font-semibold text-light-on-primary mb-1">
-                      <Clock className="w-4 h-4 text-light-secondary-container" aria-hidden="true" />
+                  <div className="p-3 rounded-lg bg-light-primary-container border border-light-on-primary/10">
+                    <div className="flex items-center gap-2 font-semibold text-light-on-primary mb-0.5">
+                      <Clock className="w-3.5 h-3.5 text-light-secondary-container" aria-hidden="true" />
                       <span>US Timezone Availability</span>
                     </div>
-                    <p className="text-xs text-light-on-primary/85 leading-relaxed">
+                    <p className="text-[11px] text-light-on-primary/85 leading-snug">
                       Monday – Friday · Guaranteed live overlap across EST, CST, MST &amp; PST hours
                     </p>
                   </div>
@@ -145,11 +145,11 @@ export default function ContactUsPage() {
               </div>
 
               {/* What Happens After You Submit */}
-              <div className="p-6 rounded-2xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
-                <h3 className="font-headline text-lg font-semibold">
+              <div className="p-4 sm:p-5 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5">
+                <h3 className="font-headline text-base font-semibold">
                   What Happens Next (48-Hour SLA)
                 </h3>
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-1.5">
                   {NEXT_STEPS.map(([time, step]) => (
                     <TrustTooltip
                       key={time}
@@ -157,15 +157,15 @@ export default function ContactUsPage() {
                       align="left"
                       eyebrow="ONBOARDING SLA"
                       content={getVerbalization(time)}
-                      className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                      className="group cursor-help rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                     >
-                      <div className="w-full flex items-start justify-between gap-2.5 p-2 rounded-lg hover:bg-light-surface-container-lowest transition-colors">
-                        <div className="flex items-start gap-2.5">
+                      <div className="w-full flex items-start justify-between gap-2 px-2 py-1.5 rounded-md hover:bg-light-surface-container-lowest transition-colors">
+                        <div className="flex items-start gap-2">
                           <CheckCircle2
-                            className="w-4 h-4 text-light-secondary shrink-0 mt-0.5"
+                            className="w-3.5 h-3.5 text-light-secondary shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
-                          <div className="text-xs font-body">
+                          <div className="text-[11px] leading-snug font-body">
                             <span className="font-mono font-semibold text-light-primary block border-b border-dotted border-light-outline/60 w-fit">
                               {time}
                             </span>
@@ -173,7 +173,7 @@ export default function ContactUsPage() {
                           </div>
                         </div>
                         <Info
-                          className="w-3.5 h-3.5 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 mt-0.5 transition-colors"
+                          className="w-3 h-3 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 mt-0.5 transition-colors"
                           aria-hidden="true"
                         />
                       </div>
@@ -212,7 +212,7 @@ export default function ContactUsPage() {
                 <ContactInquiryForm />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {LEGAL_CARDS.map((card, idx) => (
                   <TrustTooltip
                     key={card.title}
@@ -220,23 +220,23 @@ export default function ContactUsPage() {
                     align={idx % 2 === 0 ? 'left' : 'right'}
                     eyebrow={`VERIFIED GUARANTEE · ${card.tag}`}
                     content={card.tooltip}
-                    className="h-full group cursor-help rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    className="h-full group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   >
-                    <div className="w-full h-full p-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant group-hover:border-light-primary transition-colors flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-3">
+                    <div className="w-full h-full p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant group-hover:border-light-primary transition-colors flex items-start justify-between gap-2">
+                      <div className="flex items-start gap-2">
                         <ShieldCheck
-                          className="w-5 h-5 text-light-secondary shrink-0 mt-0.5"
+                          className="w-4 h-4 text-light-secondary shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <div>
-                          <div className="font-headline text-sm font-semibold">{card.title}</div>
-                          <p className="font-body text-xs text-light-on-surface-variant mt-0.5">
+                          <div className="font-headline text-[13px] font-semibold">{card.title}</div>
+                          <p className="font-body text-[11px] leading-snug text-light-on-surface-variant mt-0.5">
                             {card.desc}
                           </p>
                         </div>
                       </div>
                       <Info
-                        className="w-3.5 h-3.5 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 mt-0.5 transition-colors"
+                        className="w-3 h-3 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 mt-0.5 transition-colors"
                         aria-hidden="true"
                       />
                     </div>

@@ -252,37 +252,37 @@ export default function HeroSection() {
                     placement="top"
                     eyebrow={item.eyebrow}
                     content={item.tooltip}
-                    className={`group relative flex h-full w-full cursor-help flex-col justify-between gap-4 p-5 sm:p-6 transition-colors duration-200 hover:bg-light-surface-container-low/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary ${cornerRadius}`}
+                    className={`group relative flex h-full w-full cursor-help flex-col justify-between gap-2.5 p-3.5 sm:p-4 transition-colors duration-200 hover:bg-light-surface-container-low/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary ${cornerRadius}`}
                   >
-                    <div className="flex items-start justify-between gap-3 w-full">
-                      <div className="w-11 h-11 rounded-xl bg-light-primary text-light-secondary-container flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:bg-light-secondary group-hover:text-white">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
+                    <div className="flex items-start justify-between gap-2.5 w-full">
+                      <div className="w-9 h-9 rounded-lg bg-light-primary text-light-secondary-container flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:bg-light-secondary group-hover:text-white">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
                       </div>
-                      <span className="font-headline text-xl sm:text-2xl font-bold tracking-tight text-light-primary tabular-nums group-hover:text-light-secondary transition-colors">
+                      <span className="font-headline text-lg sm:text-xl font-bold tracking-tight text-light-primary tabular-nums group-hover:text-light-secondary transition-colors">
                         {statLabel}
                       </span>
                     </div>
 
-                    <div className="flex flex-col gap-1 text-left">
-                      <span className="font-headline text-sm font-semibold text-light-on-surface">
+                    <div className="flex flex-col gap-0.5 text-left">
+                      <span className="font-headline text-[13px] font-semibold text-light-on-surface">
                         {item.title}
                       </span>
-                      <span className="font-body text-xs leading-relaxed text-light-on-surface-variant">
+                      <span className="font-body text-[11px] leading-snug text-light-on-surface-variant">
                         {item.subtitle}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2.5 border-t border-light-outline-variant/50 font-body text-[11px] font-medium text-light-secondary">
+                    <div className="flex items-center justify-between pt-2 border-t border-light-outline-variant/50 font-body text-[10.5px] font-medium text-light-secondary">
                       <span>{item.eyebrow.charAt(0) + item.eyebrow.slice(1).toLowerCase()}</span>
                       <Info
-                        className="w-3.5 h-3.5 opacity-70 transition-opacity group-hover:opacity-100"
+                        className="w-3 h-3 opacity-70 transition-opacity group-hover:opacity-100"
                         aria-hidden="true"
                       />
                     </div>
 
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-5 bottom-0 h-[3px] rounded-t-full bg-light-secondary scale-x-0 origin-left transition-transform duration-300 ease-out group-hover:scale-x-100"
+                      className="pointer-events-none absolute inset-x-4 bottom-0 h-[3px] rounded-t-full bg-light-secondary scale-x-0 origin-left transition-transform duration-300 ease-out group-hover:scale-x-100"
                     />
                   </TrustTooltip>
                 </div>

@@ -46,9 +46,9 @@ export default function FaqPage() {
                       Everything US Founders &amp; CTOs Ask Before Starting
                     </h1>
                     <p className="font-body text-sm sm:text-base text-light-on-surface-variant leading-relaxed">
-                      Filter by category or combine multiple topic keywords below to explore detailed answers
-                      on dedicated senior developers, USD pricing, US IP protection, SOC2/HIPAA workflows, and
-                      48-hour onboarding.
+                      Filter by category below to explore detailed answers on dedicated senior
+                      developers, USD pricing, US IP protection, SOC2/HIPAA workflows, and 48-hour
+                      onboarding.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3 pt-1">

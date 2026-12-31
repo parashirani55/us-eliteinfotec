@@ -126,7 +126,7 @@ export default function FollowTheSunSection() {
           </div>
 
           <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"
             role="tablist"
             aria-label="24-Hour Engineering Phases"
           >
@@ -141,7 +141,7 @@ export default function FollowTheSunSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setPhase(p.phase)}
-                  className={`relative text-left p-4 rounded-xl border flex flex-col justify-between gap-2 transition-colors ${
+                  className={`relative text-left p-3 rounded-lg border flex flex-col justify-between gap-1.5 transition-colors ${
                     active
                       ? 'text-light-on-primary border-light-primary'
                       : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary'
@@ -150,12 +150,12 @@ export default function FollowTheSunSection() {
                   {active && (
                     <TabHighlight
                       layoutId="sun-phase-card"
-                      className="absolute inset-0 rounded-xl bg-light-primary"
+                      className="absolute inset-0 rounded-lg bg-light-primary"
                     />
                   )}
                   <div className="relative z-10 flex items-center justify-between gap-2 w-full">
                     <span
-                      className={`font-mono text-xs tabular-nums ${
+                      className={`font-mono text-[11px] tabular-nums ${
                         active
                           ? 'text-light-secondary-container'
                           : isTeal
@@ -166,7 +166,7 @@ export default function FollowTheSunSection() {
                       {tzData.times[idx]}
                     </span>
                     <Icon
-                      className={`w-4 h-4 shrink-0 ${
+                      className={`w-3.5 h-3.5 shrink-0 ${
                         active
                           ? 'text-light-secondary-container'
                           : isTeal
@@ -177,9 +177,9 @@ export default function FollowTheSunSection() {
                     />
                   </div>
                   <div className="relative z-10">
-                    <h3 className="font-headline text-base font-semibold">{p.shortTitle}</h3>
+                    <h3 className="font-headline text-sm font-semibold">{p.shortTitle}</h3>
                     <p
-                      className={`font-body text-xs mt-0.5 ${
+                      className={`font-body text-[11px] mt-0.5 ${
                         active ? 'opacity-85' : 'text-light-on-surface-variant'
                       }`}
                     >
@@ -227,7 +227,7 @@ export default function FollowTheSunSection() {
                     {phaseData.desc}
                   </p>
 
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
                     {phaseData.bullets.map((b, bIdx) => (
                       <li key={b}>
                         <TrustTooltip
@@ -235,12 +235,12 @@ export default function FollowTheSunSection() {
                           align={bIdx % 2 === 0 ? 'left' : 'right'}
                           eyebrow={`PHASE 0${phase} DELIVERABLE`}
                           content={getVerbalization(b)}
-                          className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                          className="group cursor-help rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                         >
-                          <div className="flex items-center justify-between gap-2 w-full py-1 px-1.5 rounded-lg hover:bg-light-surface-container-low/70 transition-colors">
-                            <div className="flex items-center gap-2 font-body text-xs sm:text-sm text-light-on-surface">
+                          <div className="flex items-center justify-between gap-1.5 w-full py-0.5 px-1 rounded-md hover:bg-light-surface-container-low/70 transition-colors">
+                            <div className="flex items-center gap-1.5 font-body text-xs text-light-on-surface">
                               <CheckCircle2
-                                className="w-4 h-4 text-light-secondary shrink-0"
+                                className="w-3.5 h-3.5 text-light-secondary shrink-0"
                                 aria-hidden="true"
                               />
                               <span className="border-b border-dotted border-light-outline/70 group-hover:text-light-primary transition-colors">
@@ -248,7 +248,7 @@ export default function FollowTheSunSection() {
                               </span>
                             </div>
                             <Info
-                              className="w-3.5 h-3.5 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 transition-colors"
+                              className="w-3 h-3 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 transition-colors"
                               aria-hidden="true"
                             />
                           </div>
@@ -258,7 +258,7 @@ export default function FollowTheSunSection() {
                   </ul>
 
                   {/* Compact Live Handoff Logs */}
-                  <div className="flex flex-col gap-1.5 pt-2 border-t border-light-outline-variant/60">
+                  <div className="flex flex-col gap-1 pt-2 border-t border-light-outline-variant/60">
                     {phaseData.logs.map(([channel, detail], idx) => (
                       <TrustTooltip
                         key={channel}
@@ -266,15 +266,15 @@ export default function FollowTheSunSection() {
                         align="left"
                         eyebrow={`LIVE LOG · ${stamps[idx]}`}
                         content={`${channel}: ${detail}. Synced transparently inside your own Slack, GitHub, and Jira boards during ${tzData.label}.`}
-                        className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                        className="group cursor-help rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                       >
-                        <div className="w-full px-3 py-2 rounded-lg bg-light-surface-container-low/85 border border-light-outline-variant/70 group-hover:border-light-primary/40 transition-colors flex items-center justify-between gap-3 text-left font-mono text-xs">
+                        <div className="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-low/85 border border-light-outline-variant/70 group-hover:border-light-primary/40 transition-colors flex items-center justify-between gap-2 text-left font-mono text-[11px]">
                           <div className="min-w-0 truncate">
                             <span className="font-semibold text-light-primary">{channel}</span>
-                            <span className="text-light-outline mx-1.5">·</span>
+                            <span className="text-light-outline mx-1">·</span>
                             <span className="font-body text-light-on-surface-variant">{detail}</span>
                           </div>
-                          <span className="inline-flex items-center gap-1 text-light-secondary shrink-0 tabular-nums text-[11px]">
+                          <span className="inline-flex items-center gap-1 text-light-secondary shrink-0 tabular-nums text-[10.5px]">
                             <span>{stamps[idx]}</span>
                             <Info className="w-3 h-3 opacity-80" aria-hidden="true" />
                           </span>

@@ -161,39 +161,39 @@ export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -14 }}
               transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
             >
               {visibleSlice.map((review, idx) => {
                 const tabletSpan = idx === 2 ? 'md:col-span-2 lg:col-span-1' : '';
                 return (
                   <article
                     key={`${review.name}-${start + idx}`}
-                    className={`group ${tabletSpan} bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-light-primary`}
+                    className={`group ${tabletSpan} bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-light-primary`}
                   >
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-medium tracking-[0.4px] text-light-primary">
+                        <span className="font-mono text-[11px] font-medium tracking-[0.4px] text-light-primary">
                           {review.tag}
                         </span>
                         <div className="flex items-center gap-0.5 text-light-secondary shrink-0" aria-label="5 stars">
                           {[0, 1, 2, 3, 4].map((s) => (
-                            <Star key={s} className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                            <Star key={s} className="w-3 h-3 fill-current" aria-hidden="true" />
                           ))}
                         </div>
                       </div>
-                      <p className="font-body text-sm text-light-on-surface leading-relaxed">
+                      <p className="font-body text-xs sm:text-[13px] text-light-on-surface leading-[20px]">
                         &ldquo;{review.quote}&rdquo;
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <UserAvatarSvg name={review.name} seed={idx} size={48} />
+                    <div className="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <UserAvatarSvg name={review.name} seed={idx} size={40} />
                         <div className="min-w-0">
-                          <div className="font-headline text-sm font-semibold text-light-on-surface truncate">
+                          <div className="font-headline text-xs sm:text-[13px] font-semibold text-light-on-surface truncate">
                             {review.name}
                           </div>
-                          <div className="font-body text-xs text-light-on-surface-variant truncate">
+                          <div className="font-body text-[11px] text-light-on-surface-variant truncate">
                             {review.role}
                           </div>
                         </div>
@@ -205,7 +205,7 @@ export default function ReviewsSection({ onOpenDrawer }: ReviewsSectionProps) {
                         content={`Verified production engagement (${review.tag}) confirmed via milestone commits, US client contract, and delivery audit.`}
                         className="cursor-help shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                       >
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-light-secondary border-b border-dotted border-light-secondary/60">
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold tracking-wider text-light-secondary border-b border-dotted border-light-secondary/60">
                           <span className="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true" />
                           <span>VERIFIED</span>
                           <Info className="w-3 h-3 text-light-secondary/80" aria-hidden="true" />

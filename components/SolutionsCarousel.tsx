@@ -260,7 +260,7 @@ export default function SolutionsCarousel() {
 
           {/* Interactive Challenge Filter Rail */}
           <div
-            className="gsap-sol-head flex flex-wrap items-center gap-1.5 bg-light-surface-container-low p-1.5 rounded-xl border border-light-outline-variant w-full lg:w-fit"
+            className="gsap-sol-head flex flex-wrap items-center gap-1 bg-light-surface-container-low p-1 rounded-lg border border-light-outline-variant w-full lg:w-fit"
             role="tablist"
             aria-label="Filter by engineering challenge"
           >
@@ -273,7 +273,7 @@ export default function SolutionsCarousel() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleFilterChange(item.key)}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-lg font-body text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[34px] px-3 py-1 rounded-md font-body text-xs font-semibold transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-light-primary text-white shadow-xs'
                       : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/70'
@@ -351,12 +351,12 @@ export default function SolutionsCarousel() {
                       </div>
 
                       {/* Card Footer: Stack & Action */}
-                      <div className="px-5 sm:px-6 pb-5 pt-4 border-t border-light-outline-variant/70 flex flex-col gap-3.5">
-                        <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="px-5 sm:px-6 pb-4 pt-3 border-t border-light-outline-variant/70 flex flex-col gap-2.5">
+                        <div className="flex flex-wrap items-center gap-1">
                           {card.stack.map((tech) => (
                             <span
                               key={tech}
-                              className="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant/70 font-mono text-[10.5px] font-medium text-light-primary"
+                              className="px-1.5 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant/70 font-mono text-[10px] font-medium text-light-primary"
                             >
                               {tech}
                             </span>

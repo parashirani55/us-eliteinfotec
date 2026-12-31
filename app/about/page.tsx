@@ -70,7 +70,7 @@ export default function AboutUsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-light-outline-variant">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-5 border-t border-light-outline-variant">
               {[
                 ['50+ Brands', 'US, UK & UAE products scaled'],
                 ['Top 3% Only', '4-stage technical & fluent vetting'],
@@ -83,19 +83,19 @@ export default function AboutUsPage() {
                   align={idx === 0 ? 'left' : idx === 3 ? 'right' : 'center'}
                   eyebrow="VERIFIED TRACK RECORD"
                   content={getVerbalization(metric)}
-                  className="group cursor-help rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                 >
-                  <div className="w-full p-4 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant group-hover:border-light-primary transition-colors">
+                  <div className="w-full p-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant group-hover:border-light-primary transition-colors">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="font-headline text-xl sm:text-2xl font-bold text-light-primary tabular-nums">
+                      <div className="font-headline text-lg sm:text-xl font-bold text-light-primary tabular-nums">
                         {metric}
                       </div>
                       <Info
-                        className="w-3.5 h-3.5 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 transition-colors"
+                        className="w-3 h-3 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 transition-colors"
                         aria-hidden="true"
                       />
                     </div>
-                    <div className="font-body text-xs text-light-on-surface-variant mt-1">{label}</div>
+                    <div className="font-body text-[11px] text-light-on-surface-variant mt-0.5">{label}</div>
                   </div>
                 </TrustTooltip>
               ))}
@@ -126,7 +126,7 @@ export default function AboutUsPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-light-outline-variant">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2 border-t border-light-outline-variant">
                 {[
                   'Guaranteed 4+ hr live EST/CST/PST overlap',
                   'Daily Slack updates & Loom sprint demos',
@@ -139,17 +139,17 @@ export default function AboutUsPage() {
                     align={idx % 2 === 0 ? 'left' : 'right'}
                     eyebrow="CORE OPERATING STANDARD"
                     content={getVerbalization(point)}
-                    className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    className="group cursor-help rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   >
-                    <div className="flex items-center justify-between gap-2 w-full py-1 px-1.5 rounded-lg hover:bg-light-surface-container-low/70 transition-colors">
-                      <div className="flex items-center gap-2 font-body text-sm text-light-on-surface">
-                        <CheckCircle2 className="w-4 h-4 text-light-secondary shrink-0" aria-hidden="true" />
+                    <div className="flex items-center justify-between gap-1.5 w-full py-0.5 px-1 rounded-md hover:bg-light-surface-container-low/70 transition-colors">
+                      <div className="flex items-center gap-1.5 font-body text-xs text-light-on-surface">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-light-secondary shrink-0" aria-hidden="true" />
                         <span className="border-b border-dotted border-light-outline/70 group-hover:text-light-primary transition-colors">
                           {point}
                         </span>
                       </div>
                       <Info
-                        className="w-3.5 h-3.5 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 transition-colors"
+                        className="w-3 h-3 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 transition-colors"
                         aria-hidden="true"
                       />
                     </div>
@@ -159,38 +159,38 @@ export default function AboutUsPage() {
             </div>
 
             {/* Executive Accountability Cards */}
-            <div className="lg:col-span-5 flex flex-col gap-4 h-full">
-              <div className="p-6 rounded-2xl bg-light-primary bg-arch-grid-dark text-light-on-primary flex flex-col justify-between gap-4 h-full">
+            <div className="lg:col-span-5 flex flex-col gap-3 h-full">
+              <div className="p-5 rounded-2xl bg-light-primary bg-arch-grid-dark text-light-on-primary flex flex-col justify-between gap-3 h-full">
                 <span className="font-mono text-xs text-light-secondary-container uppercase">
                   DIRECT EXECUTIVE ACCOUNTABILITY
                 </span>
                 <h3 className="font-headline text-xl font-semibold">
                   Founder &amp; CTO Led Architecture
                 </h3>
-                <p className="font-body text-sm text-light-on-primary/80 leading-relaxed">
+                <p className="font-body text-xs sm:text-sm text-light-on-primary/80 leading-relaxed">
                   Every US client pod has direct escalation access to our founding engineering
                   leadership. Zero account-manager telephone games.
                 </p>
 
                 <SplitWorkflowSvg variant="org" />
 
-                <div className="flex flex-col gap-3 pt-1">
-                  <div className="p-4 rounded-xl bg-light-primary-container border border-light-on-primary/10">
-                    <div className="font-headline text-base font-semibold">Dhrumil Chauhan</div>
-                    <div className="font-mono text-xs text-light-secondary-container mt-0.5">
+                <div className="flex flex-col gap-2 pt-1">
+                  <div className="p-3 rounded-lg bg-light-primary-container border border-light-on-primary/10">
+                    <div className="font-headline text-sm font-semibold">Dhrumil Chauhan</div>
+                    <div className="font-mono text-[11px] text-light-secondary-container mt-0.5">
                       Founder &amp; Delivery Lead
                     </div>
-                    <p className="font-body text-xs text-light-on-primary/80 mt-2">
+                    <p className="font-body text-[11px] text-light-on-primary/80 mt-1 leading-snug">
                       Oversees client onboarding SLAs, US contract compliance, and cross-functional
                       pod staffing across 50+ global brand launches.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-light-primary-container border border-light-on-primary/10">
-                    <div className="font-headline text-base font-semibold">Paras Hirani</div>
-                    <div className="font-mono text-xs text-light-secondary-container mt-0.5">
+                  <div className="p-3 rounded-lg bg-light-primary-container border border-light-on-primary/10">
+                    <div className="font-headline text-sm font-semibold">Paras Hirani</div>
+                    <div className="font-mono text-[11px] text-light-secondary-container mt-0.5">
                       CTO &amp; Principal Architect
                     </div>
-                    <p className="font-body text-xs text-light-on-primary/80 mt-2">
+                    <p className="font-body text-[11px] text-light-on-primary/80 mt-1 leading-snug">
                       Leads system architecture, SOC2/HIPAA readiness, database scalability audits,
                       and pull-request quality standards across every squad.
                     </p>
@@ -222,7 +222,7 @@ export default function AboutUsPage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {VETTING_STAGES.map((stage, idx) => {
                 const Icon = VETTING_ICONS[idx];
                 const align = idx === 0 ? 'left' : idx === VETTING_STAGES.length - 1 ? 'right' : 'center';
@@ -233,26 +233,26 @@ export default function AboutUsPage() {
                     align={align}
                     eyebrow={`${stage.stage} · ${stage.badge}`}
                     content={getVerbalization(stage.stage)}
-                    className="h-full group cursor-help rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    className="h-full group cursor-help rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   >
-                    <div className="w-full h-full p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant group-hover:border-light-primary transition-colors flex flex-col justify-between gap-4">
-                      <div className="flex flex-col gap-2.5">
+                    <div className="w-full h-full p-4 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant group-hover:border-light-primary transition-colors flex flex-col justify-between gap-2.5">
+                      <div className="flex flex-col gap-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-xs text-light-primary">{stage.stage}</span>
-                          <span className="inline-flex items-center gap-1 font-mono text-xs text-light-secondary">
+                          <span className="font-mono text-[11px] text-light-primary">{stage.stage}</span>
+                          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-light-secondary">
                             <span>{stage.badge}</span>
-                            <Info className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
+                            <Info className="w-3 h-3 opacity-75" aria-hidden="true" />
                           </span>
                         </div>
-                        <div className="w-10 h-10 rounded-lg bg-light-surface-container-low text-light-secondary flex items-center justify-center">
-                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        <div className="w-8 h-8 rounded-md bg-light-surface-container-low text-light-secondary flex items-center justify-center">
+                          <Icon className="w-4 h-4" aria-hidden="true" />
                         </div>
-                        <h3 className="font-headline text-lg font-semibold">{stage.title}</h3>
-                        <p className="font-body text-sm text-light-on-surface-variant leading-relaxed">
+                        <h3 className="font-headline text-base font-semibold">{stage.title}</h3>
+                        <p className="font-body text-xs text-light-on-surface-variant leading-[19px]">
                           {stage.desc}
                         </p>
                       </div>
-                      <div className="pt-3 border-t border-light-outline-variant font-mono text-xs text-light-on-surface-variant">
+                      <div className="pt-2 border-t border-light-outline-variant font-mono text-[11px] text-light-on-surface-variant">
                         {stage.footer}
                       </div>
                     </div>
@@ -275,7 +275,7 @@ export default function AboutUsPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {LEGAL_CARDS.map((card, idx) => (
                 <TrustTooltip
                   key={card.title}
@@ -283,18 +283,18 @@ export default function AboutUsPage() {
                   align={idx === 0 ? 'left' : idx === LEGAL_CARDS.length - 1 ? 'right' : 'center'}
                   eyebrow={`VERIFIED PROTECTION · ${card.tag}`}
                   content={card.tooltip}
-                  className="h-full group cursor-help rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  className="h-full group cursor-help rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                 >
-                  <div className="w-full h-full p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant group-hover:border-light-primary transition-colors flex flex-col gap-3">
+                  <div className="w-full h-full p-4 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant group-hover:border-light-primary transition-colors flex flex-col gap-2">
                     <div className="flex items-center justify-between">
-                      <ShieldCheck className="w-5 h-5 text-light-secondary" aria-hidden="true" />
-                      <span className="inline-flex items-center gap-1 font-mono text-xs text-light-secondary">
+                      <ShieldCheck className="w-4 h-4 text-light-secondary" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-light-secondary">
                         <span>{card.tag}</span>
-                        <Info className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
+                        <Info className="w-3 h-3 opacity-75" aria-hidden="true" />
                       </span>
                     </div>
-                    <h3 className="font-headline text-base font-semibold">{card.title}</h3>
-                    <p className="font-body text-sm text-light-on-surface-variant leading-relaxed">
+                    <h3 className="font-headline text-sm sm:text-[15px] font-semibold">{card.title}</h3>
+                    <p className="font-body text-xs text-light-on-surface-variant leading-[19px]">
                       {card.desc}
                     </p>
                   </div>

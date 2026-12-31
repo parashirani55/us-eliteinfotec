@@ -114,38 +114,38 @@ export default function PricingPage() {
               </div>
 
               {/* 3 Engagement Tiers */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-4">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-2">
                 {PRICING_TIERS.map((tier) => (
                   <article
                     key={tier.code}
-                    className={`p-6 sm:p-7 rounded-2xl bg-light-surface-container-lowest flex flex-col justify-between gap-6 ${
+                    className={`p-5 rounded-xl bg-light-surface-container-lowest flex flex-col justify-between gap-4 ${
                       tier.highlight
                         ? 'border-2 border-light-primary shadow-sm'
                         : 'border border-light-outline-variant'
                     }`}
                   >
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs text-light-secondary">{tier.code}</span>
+                        <span className="font-mono text-[11px] text-light-secondary">{tier.code}</span>
                         {tier.highlight && (
-                          <span className="font-mono text-xs font-semibold text-light-primary">
+                          <span className="font-mono text-[10.5px] font-semibold text-light-primary">
                             · MOST CHOSEN
                           </span>
                         )}
                       </div>
-                      <h2 className="font-headline text-xl font-semibold">{tier.title}</h2>
+                      <h2 className="font-headline text-lg font-semibold">{tier.title}</h2>
                       <div>
-                        <div className="font-headline text-2xl sm:text-3xl font-bold text-light-primary tabular-nums">
+                        <div className="font-headline text-xl sm:text-2xl font-bold text-light-primary tabular-nums">
                           {tier.price}
                         </div>
-                        <div className="font-mono text-xs text-light-on-surface-variant mt-1 tabular-nums">
+                        <div className="font-mono text-[11px] text-light-on-surface-variant mt-0.5 tabular-nums">
                           {tier.subprice}
                         </div>
                       </div>
-                      <p className="font-body text-sm text-light-on-surface-variant leading-relaxed">
+                      <p className="font-body text-xs text-light-on-surface-variant leading-relaxed">
                         {tier.description}
                       </p>
-                      <ul className="flex flex-col gap-2 pt-2 border-t border-light-outline-variant">
+                      <ul className="flex flex-col gap-1.5 pt-2 border-t border-light-outline-variant">
                         {tier.bullets.map((bullet) => (
                           <li key={bullet}>
                             <TrustTooltip
@@ -153,12 +153,12 @@ export default function PricingPage() {
                               align="left"
                               eyebrow={tier.code}
                               content={getVerbalization(bullet)}
-                              className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                              className="group cursor-help rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                             >
-                              <div className="flex items-start justify-between gap-2 w-full py-0.5 rounded-lg hover:bg-light-surface-container-low/60 transition-colors">
-                                <div className="flex items-start gap-2 font-body text-xs text-light-on-surface">
+                              <div className="flex items-start justify-between gap-1.5 w-full py-0.5 rounded-md hover:bg-light-surface-container-low/60 transition-colors">
+                                <div className="flex items-start gap-1.5 font-body text-[11.5px] leading-snug text-light-on-surface">
                                   <CheckCircle2
-                                    className="w-4 h-4 text-light-secondary shrink-0 mt-0.5"
+                                    className="w-3.5 h-3.5 text-light-secondary shrink-0 mt-0.5"
                                     aria-hidden="true"
                                   />
                                   <span className="border-b border-dotted border-light-outline/70 group-hover:text-light-primary transition-colors">
@@ -166,7 +166,7 @@ export default function PricingPage() {
                                   </span>
                                 </div>
                                 <Info
-                                  className="w-3.5 h-3.5 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 mt-0.5 transition-colors"
+                                  className="w-3 h-3 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 mt-0.5 transition-colors"
                                   aria-hidden="true"
                                 />
                               </div>
@@ -178,7 +178,7 @@ export default function PricingPage() {
 
                     <Link
                       href="/contact"
-                      className={`min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-md font-body text-sm font-semibold transition-opacity hover:opacity-95 ${
+                      className={`min-h-[40px] inline-flex items-center justify-center px-4 py-2 rounded-md font-body text-xs sm:text-sm font-semibold transition-opacity hover:opacity-95 ${
                         tier.highlight
                           ? 'bg-light-secondary text-light-on-secondary'
                           : 'bg-light-primary text-light-on-primary'
@@ -201,7 +201,7 @@ export default function PricingPage() {
           {/* Billing & Contract Guarantees */}
           <section className="py-14 sm:py-16 bg-light-surface">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                 {[
                   ['Simple USD Invoicing', 'Monthly ACH or US wire billing with zero currency markup.'],
                   ['Zero Hiring Costs', 'No placement fees, no benefits burden, no bench lock-in.'],
@@ -214,18 +214,18 @@ export default function PricingPage() {
                     align={idx === 0 ? 'left' : idx === 3 ? 'right' : 'center'}
                     eyebrow="CONTRACT GUARANTEE"
                     content={getVerbalization(title)}
-                    className="h-full group cursor-help rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    className="h-full group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   >
-                    <div className="w-full h-full p-5 rounded-xl bg-light-surface-container-low border border-light-outline-variant group-hover:border-light-primary transition-colors flex flex-col gap-2">
+                    <div className="w-full h-full p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant group-hover:border-light-primary transition-colors flex flex-col gap-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <ShieldCheck className="w-5 h-5 text-light-secondary" aria-hidden="true" />
+                        <ShieldCheck className="w-4 h-4 text-light-secondary" aria-hidden="true" />
                         <Info
-                          className="w-3.5 h-3.5 text-light-on-surface-variant/65 group-hover:text-light-secondary transition-colors"
+                          className="w-3 h-3 text-light-on-surface-variant/65 group-hover:text-light-secondary transition-colors"
                           aria-hidden="true"
                         />
                       </div>
-                      <h3 className="font-headline text-base font-semibold">{title}</h3>
-                      <p className="font-body text-xs text-light-on-surface-variant leading-relaxed">
+                      <h3 className="font-headline text-sm font-semibold">{title}</h3>
+                      <p className="font-body text-[11px] text-light-on-surface-variant leading-snug">
                         {copy}
                       </p>
                     </div>

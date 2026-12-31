@@ -353,7 +353,7 @@ export default function CapabilitiesIdentityTabs() {
           <div
             ref={railRef}
             onKeyDown={handleKeyDown}
-            className="relative lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-col gap-2.5 h-full"
+            className="relative lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-col gap-2 h-full"
             role="tablist"
             aria-label="Engineering capabilities"
           >
@@ -361,7 +361,7 @@ export default function CapabilitiesIdentityTabs() {
             <div
               ref={indicatorRef}
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 z-0 rounded-xl bg-light-primary shadow-[0_14px_30px_-14px_rgba(0,17,45,0.55)] overflow-hidden opacity-0"
+              className="pointer-events-none absolute top-0 left-0 z-0 rounded-lg bg-light-primary shadow-[0_14px_30px_-14px_rgba(0,17,45,0.55)] overflow-hidden opacity-0"
             >
               <span
                 ref={indicatorBarRef}
@@ -385,37 +385,37 @@ export default function CapabilitiesIdentityTabs() {
                   aria-selected={isSelected}
                   aria-controls={`id-panel-${tab.key}`}
                   onClick={() => setActiveIdentity(tab.key)}
-                  className={`gsap-cap-tab group relative z-10 min-h-[72px] lg:flex-1 text-left px-4 py-3.5 rounded-xl border flex items-center gap-3.5 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary ${
+                  className={`gsap-cap-tab group relative z-10 min-h-[58px] lg:flex-1 text-left px-3.5 py-2.5 rounded-lg border flex items-center gap-3 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary ${
                     isSelected
                       ? 'text-light-on-primary border-transparent'
                       : 'bg-light-surface-container-lowest/90 text-light-on-surface border-light-outline-variant hover:border-light-primary/60 hover:bg-light-surface-container-low/50'
                   }`}
                 >
                   <div
-                    className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${
+                    className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-all duration-300 ${
                       isSelected
                         ? 'bg-light-secondary-container/18 text-light-secondary-container border border-light-secondary-container/35'
                         : 'bg-light-surface-container-low text-light-primary border border-light-outline-variant/70 group-hover:bg-light-primary group-hover:text-light-secondary-container'
                     }`}
                   >
-                    <Icon className="w-4 h-4" aria-hidden="true" />
+                    <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
 
                   <div className="min-w-0 flex-1 flex flex-col gap-0.5">
                     <span
-                      className={`font-mono text-[11px] font-medium tracking-[0.4px] transition-colors ${
+                      className={`font-mono text-[10px] font-medium tracking-[0.4px] transition-colors ${
                         isSelected ? 'text-light-secondary-container' : 'text-light-secondary'
                       }`}
                     >
                       {tab.code}
                     </span>
-                    <span className="font-headline text-[15px] font-semibold leading-snug truncate">
+                    <span className="font-headline text-sm font-semibold leading-snug truncate">
                       {tab.tabTitle}
                     </span>
                   </div>
 
                   <ArrowRight
-                    className={`w-4 h-4 shrink-0 transition-all duration-300 ${
+                    className={`w-3.5 h-3.5 shrink-0 transition-all duration-300 ${
                       isSelected
                         ? 'text-light-secondary-container translate-x-0 opacity-100'
                         : 'text-light-on-surface-variant -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-65'
@@ -480,11 +480,11 @@ export default function CapabilitiesIdentityTabs() {
               {/* Right: Staggered GSAP Editorial Content */}
               <div className="md:col-span-6 flex flex-col justify-between items-start gap-5 py-1 md:min-h-[348px]">
                 <div className="flex flex-col items-start gap-3 w-full">
-                  <div className="gsap-cap-content-item flex flex-wrap items-center gap-1.5">
+                  <div className="gsap-cap-content-item flex flex-wrap items-center gap-1">
                     {stackItems.map((tech) => (
                       <span
                         key={tech}
-                        className="gsap-cap-chip px-2.5 py-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/80 font-mono text-[10.5px] font-medium tracking-[0.4px] text-light-secondary"
+                        className="gsap-cap-chip px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant/80 font-mono text-[10px] font-medium tracking-[0.3px] text-light-secondary"
                       >
                         {tech}
                       </span>

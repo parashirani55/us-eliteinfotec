@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "NODE_ENV=production next build",
-    "build:cf": "NODE_ENV=production opennextjs-cloudflare build",
+    "build": "env NODE_ENV=production ./node_modules/.bin/next build",
+    "build:cf": "env NODE_ENV=production ./node_modules/.bin/opennextjs-cloudflare build",
     "preview:cf": "opennextjs-cloudflare preview",
     "deploy:cf": "opennextjs-cloudflare deploy",
     "start": "next start",

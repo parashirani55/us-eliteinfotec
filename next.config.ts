@@ -2,8 +2,10 @@ import type {NextConfig} from 'next';
 import {PHASE_DEVELOPMENT_SERVER} from 'next/constants';
 
 export default function nextConfig(phase: string): NextConfig {
+  const isDev = phase === PHASE_DEVELOPMENT_SERVER;
+
   return {
-    distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+    distDir: isDev ? '.next-dev' : '.next',
     reactStrictMode: true,
     compress: true,
     poweredByHeader: false,
@@ -12,12 +14,10 @@ export default function nextConfig(phase: string): NextConfig {
     },
     typescript: {
       ignoreBuildErrors: false,
+      tsconfigPath: isDev ? './tsconfig.json' : './tsconfig.build.json',
     },
     experimental: {
       optimizePackageImports: ['lucide-react', 'motion', 'gsap'],
-      webpackBuildWorker: true,
-      parallelServerCompiles: true,
-      parallelServerBuildTraces: true,
     },
     // Allow access to remote image placeholder.
     images: {
@@ -52,7 +52,17 @@ export default function nextConfig(phase: string): NextConfig {
         },
       ];
 
-      if (phase !== PHASE_DEVELOPMENT_SERVER) {
+      if (isDev) {
+        baseHeaders.push({
+          source: '/_next/static/:path*',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'no-store, must-revalidate',
+            },
+          ],
+        });
+      } else {
         baseHeaders.push({
           source: '/_next/static/:path*',
           headers: [
@@ -89,7 +99,6 @@ export default function nextConfig(phase: string): NextConfig {
         'node_modules/@img/**',
       ],
     },
-    transpilePackages: ['motion'],
     webpack: (config, {dev, isServer}) => {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
@@ -97,16 +106,6 @@ export default function nextConfig(phase: string): NextConfig {
         config.watchOptions = {
           ignored: /.*/,
         };
-      }
-      if (dev && !isServer && config.output) {
-        config.output.filename = (pathData: {chunk?: {name?: string}}) => {
-          const name = pathData.chunk?.name;
-          if (name === 'webpack' || name === 'main-app' || name === 'main' || name === 'react-refresh') {
-            return 'static/chunks/[name].js';
-          }
-          return 'static/chunks/[name]-[contenthash:8].js';
-        };
-        config.output.chunkFilename = 'static/chunks/[name].[contenthash:8].js';
       }
       return config;
     },

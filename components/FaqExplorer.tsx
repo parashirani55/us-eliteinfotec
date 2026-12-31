@@ -2,12 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, FileText, Filter, MessageCircle } from 'lucide-react';
+import { ChevronDown, FileText, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   FAQ_CATEGORIES,
   FAQ_ITEMS,
-  FAQ_KEYWORDS,
   FaqCategory,
   whatsappUrl,
 } from '@/data/eliteData';
@@ -15,23 +14,11 @@ import { EASE_OUT_EXPO, TabHighlight } from './MotionPrimitives';
 
 export default function FaqExplorer() {
   const [activeTab, setActiveTab] = useState<FaqCategory>('all');
-  const [selectedKeywords, setSelectedKeywords] = useState<string[]>([]);
   const [openId, setOpenId] = useState<string | null>('faq-1');
 
   const filteredFaqs = useMemo(() => {
-    return FAQ_ITEMS.filter((item) => {
-      const catMatch = activeTab === 'all' || item.cat === activeTab;
-      if (!catMatch) return false;
-      if (selectedKeywords.length === 0) return true;
-      return selectedKeywords.some((kw) => item.keywords.includes(kw));
-    });
-  }, [activeTab, selectedKeywords]);
-
-  const toggleKeyword = (kw: string) => {
-    setSelectedKeywords((prev) =>
-      prev.includes(kw) ? prev.filter((item) => item !== kw) : [...prev, kw]
-    );
-  };
+    return FAQ_ITEMS.filter((item) => activeTab === 'all' || item.cat === activeTab);
+  }, [activeTab]);
 
   const toggleFaq = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -39,102 +26,58 @@ export default function FaqExplorer() {
 
   return (
     <div className="flex flex-col gap-7">
-      {/* Category Tabs */}
-      <div
-        role="tablist"
-        aria-label="FAQ Categories"
-        className="w-full sm:w-auto flex sm:inline-flex overflow-x-auto sm:flex-wrap gap-1.5 p-1.5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant self-start"
-      >
-        {FAQ_CATEGORIES.map((cat) => {
-          const active = activeTab === cat.key;
-          return (
-            <button
-              key={cat.key}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setActiveTab(cat.key)}
-              className={`relative min-h-[40px] px-3 py-1.5 rounded-lg font-body text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                active
-                  ? 'text-light-on-primary'
-                  : 'text-light-on-surface-variant hover:text-light-on-surface'
-              }`}
-            >
-              {active && (
-                <TabHighlight
-                  layoutId="faq-page-tab"
-                  className="absolute inset-0 rounded-lg bg-light-primary"
-                />
-              )}
-              <span className="relative z-10">{cat.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Multi-Keyword Filter Bar */}
-      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 sm:p-5 flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-light-primary" aria-hidden="true" />
-            <span className="font-mono text-xs text-light-on-surface uppercase">
-              Filter by Keywords (Select Multiple)
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-light-on-surface-variant tabular-nums">
-              Showing {filteredFaqs.length} of {FAQ_ITEMS.length} questions
-            </span>
-            {selectedKeywords.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setSelectedKeywords([])}
-                className="font-mono text-xs text-light-secondary hover:underline"
-              >
-                Clear keywords
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {FAQ_KEYWORDS.map((kw) => {
-            const active = selectedKeywords.includes(kw);
+      {/* Category Tabs & Count */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div
+          role="tablist"
+          aria-label="FAQ Categories"
+          className="w-full sm:w-auto flex sm:inline-flex overflow-x-auto sm:flex-wrap gap-1.5 p-1.5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant self-start"
+        >
+          {FAQ_CATEGORIES.map((cat) => {
+            const active = activeTab === cat.key;
             return (
               <button
-                key={kw}
+                key={cat.key}
                 type="button"
-                onClick={() => toggleKeyword(kw)}
-                className={`min-h-[36px] px-3 py-1.5 rounded-md border font-mono text-xs transition-colors whitespace-nowrap shrink-0 ${
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(cat.key)}
+                className={`relative min-h-[40px] px-3 py-1.5 rounded-lg font-body text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-light-primary text-light-on-primary border-light-primary'
-                    : 'bg-light-surface-container-low text-light-on-surface-variant border-light-outline-variant hover:border-light-primary hover:text-light-on-surface'
+                    ? 'text-light-on-primary'
+                    : 'text-light-on-surface-variant hover:text-light-on-surface'
                 }`}
               >
-                {active ? '✓ ' : '+ '}
-                {kw}
+                {active && (
+                  <TabHighlight
+                    layoutId="faq-page-tab"
+                    className="absolute inset-0 rounded-lg bg-light-primary"
+                  />
+                )}
+                <span className="relative z-10">{cat.label}</span>
               </button>
             );
           })}
         </div>
+
+        <span className="font-mono text-xs text-light-on-surface-variant tabular-nums shrink-0">
+          Showing {filteredFaqs.length} of {FAQ_ITEMS.length} questions
+        </span>
       </div>
 
       {/* FAQ Accordion List (Single Open) */}
-      <div className="flex flex-col gap-3 sm:gap-4">
+      <div className="flex flex-col gap-2">
         {filteredFaqs.length === 0 ? (
-          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 text-center flex flex-col items-center gap-3">
-            <p className="font-body text-sm text-light-on-surface-variant">
-              No questions match this tab and keyword combination.
+          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 text-center flex flex-col items-center gap-2.5">
+            <p className="font-body text-xs text-light-on-surface-variant">
+              No questions match this category.
             </p>
             <button
               type="button"
-              onClick={() => {
-                setActiveTab('all');
-                setSelectedKeywords([]);
-              }}
-              className="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-body text-sm font-semibold"
+              onClick={() => setActiveTab('all')}
+              className="px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-body text-xs font-semibold"
             >
-              Reset Keyword Filters
+              Show All Questions
             </button>
           </div>
         ) : (
@@ -143,7 +86,7 @@ export default function FaqExplorer() {
             return (
               <article
                 key={item.id}
-                className={`bg-light-surface-container-lowest border rounded-xl overflow-hidden transition-colors ${
+                className={`bg-light-surface-container-lowest border rounded-lg overflow-hidden transition-colors ${
                   isOpen ? 'border-light-primary shadow-xs' : 'border-light-outline-variant'
                 }`}
               >
@@ -151,16 +94,18 @@ export default function FaqExplorer() {
                   type="button"
                   onClick={() => toggleFaq(item.id)}
                   aria-expanded={isOpen}
-                  className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 hover:bg-light-surface-container-low/50 transition-colors"
+                  className="w-full text-left px-4 py-3 flex items-center justify-between gap-3 hover:bg-light-surface-container-low/50 transition-colors"
                 >
-                  <div className="flex flex-col gap-1.5">
-                    <span className="font-mono text-xs text-light-secondary">{item.catLabel}</span>
-                    <h2 className="font-headline text-base font-semibold text-light-on-surface">
+                  <div className="flex flex-col gap-0.5 min-w-0">
+                    <span className="font-mono text-[10.5px] leading-tight text-light-secondary">
+                      {item.catLabel}
+                    </span>
+                    <h2 className="font-headline text-sm sm:text-[15px] leading-snug font-semibold text-light-on-surface">
                       {item.q}
                     </h2>
                   </div>
                   <ChevronDown
-                    className={`w-5 h-5 text-light-primary shrink-0 mt-0.5 transition-transform duration-200 ${
+                    className={`w-4 h-4 text-light-primary shrink-0 transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"
@@ -174,29 +119,11 @@ export default function FaqExplorer() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
-                      className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-light-outline-variant flex flex-col gap-3"
+                      className="px-4 pb-3.5 pt-2.5 border-t border-light-outline-variant"
                     >
-                      <p className="font-body text-sm leading-[23px] text-light-on-surface-variant">
+                      <p className="font-body text-xs sm:text-[13px] leading-[20px] text-light-on-surface-variant">
                         {item.a}
                       </p>
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                        {item.keywords.map((k, kIdx) => {
-                          const matched = selectedKeywords.includes(k);
-                          return (
-                            <span
-                              key={k}
-                              className={
-                                matched
-                                  ? 'font-semibold text-light-secondary'
-                                  : 'text-light-on-surface-variant'
-                              }
-                            >
-                              {kIdx > 0 ? '· ' : ''}
-                              {k}
-                            </span>
-                          );
-                        })}
-                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>

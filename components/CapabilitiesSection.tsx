@@ -90,7 +90,7 @@ export default function CapabilitiesSection() {
             </div>
 
             <div
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"
               role="tablist"
               aria-label="Engagement steps"
             >
@@ -103,7 +103,7 @@ export default function CapabilitiesSection() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveStep(item.step)}
-                    className={`relative text-left p-4 rounded-xl border flex flex-col gap-1 transition-colors ${
+                    className={`relative text-left p-3 rounded-lg border flex flex-col gap-0.5 transition-colors ${
                       isSelected
                         ? 'text-light-on-primary border-light-primary'
                         : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary'
@@ -112,17 +112,17 @@ export default function CapabilitiesSection() {
                     {isSelected && (
                       <TabHighlight
                         layoutId="engagement-step-card"
-                        className="absolute inset-0 rounded-xl bg-light-primary"
+                        className="absolute inset-0 rounded-lg bg-light-primary"
                       />
                     )}
                     <span
-                      className={`relative z-10 font-mono text-xs ${
+                      className={`relative z-10 font-mono text-[11px] ${
                         isSelected ? 'text-light-secondary-container' : 'text-light-secondary'
                       }`}
                     >
                       {item.tabLabel}
                     </span>
-                    <span className="relative z-10 font-headline text-base font-semibold">
+                    <span className="relative z-10 font-headline text-sm sm:text-[15px] font-semibold">
                       {item.tabTitle}
                     </span>
                   </button>
@@ -157,7 +157,7 @@ export default function CapabilitiesSection() {
                       {currentStepData.desc}
                     </p>
 
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full pt-1">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 w-full pt-0.5">
                       {currentStepData.bullets.map((bullet, bIdx) => (
                         <li key={bullet}>
                           <TrustTooltip
@@ -165,12 +165,12 @@ export default function CapabilitiesSection() {
                             align={bIdx % 2 === 0 ? 'left' : 'right'}
                             eyebrow={currentStepData.tabLabel}
                             content={getVerbalization(bullet)}
-                            className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                            className="group cursor-help rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                           >
-                            <div className="flex items-center justify-between gap-2 w-full py-1 px-1.5 rounded-lg hover:bg-light-surface-container-low/70 transition-colors">
-                              <div className="flex items-center gap-2 font-body text-sm text-light-on-surface">
+                            <div className="flex items-center justify-between gap-1.5 w-full py-0.5 px-1 rounded-md hover:bg-light-surface-container-low/70 transition-colors">
+                              <div className="flex items-center gap-1.5 font-body text-xs text-light-on-surface">
                                 <CheckCircle2
-                                  className="w-4 h-4 text-light-secondary shrink-0"
+                                  className="w-3.5 h-3.5 text-light-secondary shrink-0"
                                   aria-hidden="true"
                                 />
                                 <span className="border-b border-dotted border-light-outline/70 group-hover:text-light-primary transition-colors">
@@ -178,7 +178,7 @@ export default function CapabilitiesSection() {
                                 </span>
                               </div>
                               <Info
-                                className="w-3.5 h-3.5 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 transition-colors"
+                                className="w-3 h-3 text-light-on-surface-variant/65 group-hover:text-light-secondary shrink-0 transition-colors"
                                 aria-hidden="true"
                               />
                             </div>
@@ -240,7 +240,7 @@ export default function CapabilitiesSection() {
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#00112D]/60 via-transparent to-transparent"
                     />
                   </div>
-                  <div className="flex flex-col gap-2 font-mono text-xs text-light-surface-container-low">
+                  <div className="flex flex-col gap-1.5 font-mono text-[11px] text-light-surface-container-low">
                     {currentStepData.cardItems.map(([label, status]) => (
                       <TrustTooltip
                         key={label}
@@ -248,15 +248,15 @@ export default function CapabilitiesSection() {
                         align="right"
                         eyebrow={`${currentStepData.cardEyebrow} · ${status}`}
                         content={getVerbalization(label)}
-                        className="group cursor-help rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container"
+                        className="group cursor-help rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container"
                       >
-                        <div className="w-full p-3 rounded-lg bg-light-primary-container/90 flex items-center justify-between gap-2 border border-light-on-primary/10 group-hover:border-light-secondary-container/60 transition-colors">
+                        <div className="w-full px-2.5 py-2 rounded-md bg-light-primary-container/90 flex items-center justify-between gap-2 border border-light-on-primary/10 group-hover:border-light-secondary-container/60 transition-colors">
                           <span className="border-b border-dotted border-light-on-primary/35">
                             {label}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 text-light-secondary-container shrink-0">
+                          <span className="inline-flex items-center gap-1 text-light-secondary-container shrink-0">
                             <span>{status}</span>
-                            <Info className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
+                            <Info className="w-3 h-3 opacity-80" aria-hidden="true" />
                           </span>
                         </div>
                       </TrustTooltip>

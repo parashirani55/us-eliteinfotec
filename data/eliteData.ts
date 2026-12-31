@@ -863,21 +863,33 @@ export const ENGAGEMENT_TIERS = [
   {
     id: 1,
     eyebrow: 'TIER 1 · MVP / PORTAL',
+    shortLabel: 'MVP & Portal',
+    timeline: '3–4 Wks · $3.5K–$6K fixed option',
+    recommendedDevs: 2,
     label: '$3,500 – $6,000 · 3–4 Wks',
   },
   {
     id: 2,
     eyebrow: 'TIER 2 · FULL-STACK SAAS',
+    shortLabel: 'Full-Stack SaaS',
+    timeline: '6–8 Wks · $8K–$15K milestone option',
+    recommendedDevs: 3,
     label: '$8,000 – $15,000 · 6–8 Wks',
   },
   {
     id: 3,
     eyebrow: 'TIER 3 · ENTERPRISE PLATFORM',
+    shortLabel: 'Enterprise Scale',
+    timeline: '10–14 Wks · $15K–$30K+ multi-sprint',
+    recommendedDevs: 5,
     label: '$15,000 – $30,000+ · 10–14 Wks',
   },
   {
     id: 4,
     eyebrow: 'TIER 4 · DEDICATED SQUAD',
+    shortLabel: 'Dedicated Squad',
+    timeline: 'Ongoing monthly · 2-wk flexible scale',
+    recommendedDevs: 4,
     label: '$2,880 / mo per Sr. Dev',
   },
 ];
